@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 880" width="1180" height="880" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M4 1 10 6 4 11" fill="none" stroke="#85837d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="880" fill="#ffffff"/>
+
+  <!-- group labels -->
+  <g font-size="12.5" font-weight="600" fill="#888780" letter-spacing="0.06em">
+    <text x="45" y="38">FINVIZ ELITE EXPORT API · CSV</text>
+    <text x="597" y="38">AGENCIES · RSS</text>
+    <text x="781" y="38">SOCIAL · JSON</text>
+  </g>
+
+  <!-- sources -->
+  <g text-anchor="middle">
+    <rect x="45" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="130" y="86" font-size="18" font-weight="600" fill="#3d3d3a">Screener</text>
+    <text x="130" y="113" font-size="13.5" fill="#5f5e5a">/export/screener</text>
+
+    <rect x="229" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="314" y="86" font-size="18" font-weight="600" fill="#3d3d3a">Stock</text>
+    <text x="314" y="113" font-size="13.5" fill="#5f5e5a">/export/stock</text>
+
+    <rect x="413" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="498" y="86" font-size="18" font-weight="600" fill="#3d3d3a">News</text>
+    <text x="498" y="113" font-size="13.5" fill="#5f5e5a">/export/news · wires</text>
+
+    <rect x="597" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="682" y="86" font-size="18" font-weight="600" fill="#3d3d3a">SEC + FDA</text>
+    <text x="682" y="113" font-size="13.5" fill="#5f5e5a">press releases</text>
+
+    <rect x="781" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="866" y="86" font-size="18" font-weight="600" fill="#3d3d3a">X + Reddit</text>
+    <text x="866" y="113" font-size="13.5" fill="#5f5e5a">keyword search</text>
+
+    <rect x="965" y="50" width="170" height="88" rx="14" fill="#f1efe9" stroke="#76746e" stroke-width="1.2"/>
+    <text x="1050" y="86" font-size="18" font-weight="600" fill="#3d3d3a">StockTwits</text>
+    <text x="1050" y="113" font-size="13.5" fill="#5f5e5a">symbol stream</text>
+  </g>
+
+  <!-- bus to server -->
+  <g fill="none" stroke="#85837d" stroke-width="3">
+    <path d="M130 138V196M314 138V196M498 138V196M682 138V196M866 138V196M1050 138V196M130 196H1050"/>
+    <path d="M590 196V262" marker-end="url(#ah)"/>
+  </g>
+  <text x="604" y="236" font-size="14" fill="#5f5e5a">HTTPS, only when the page asks · keys stay in .env</text>
+
+  <!-- server -->
+  <g text-anchor="middle">
+    <rect x="200" y="266" width="780" height="200" rx="14" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.3"/>
+    <text x="590" y="304" font-size="23" font-weight="600" fill="#085041">Local FlashFeed server</text>
+    <text x="590" y="334" font-size="16.5" fill="#0f6e56">server.py · Python standard library · no database</text>
+    <text x="590" y="360" font-size="14.5" fill="#0f6e56">keyword + source matcher · settings.json · drops anything older than the age limit (3 days)</text>
+    <text x="590" y="383" font-size="14.5" fill="#0f6e56">in-memory cache · X: since_id + daily budget · StockTwits: since= + hourly budget</text>
+  </g>
+  <g font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <rect x="228" y="408" width="118" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="287" y="429" fill="#085041">/api/screener</text>
+    <rect x="356" y="408" width="98" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="405" y="429" fill="#085041">/api/chart</text>
+    <rect x="464" y="408" width="92" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="510" y="429" fill="#085041">/api/news</text>
+    <rect x="566" y="408" width="92" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="612" y="429" fill="#085041">/api/feed</text>
+    <rect x="668" y="408" width="100" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="718" y="429" fill="#085041">/api/posts</text>
+    <rect x="778" y="408" width="122" height="32" rx="8" fill="#ffffff" stroke="#5dcaa5"/>
+    <text x="839" y="429" fill="#085041">/api/settings</text>
+  </g>
+
+  <!-- server to page -->
+  <path d="M590 466V560" fill="none" stroke="#85837d" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="604" y="512" font-size="14" fill="#5f5e5a">JSON over http://127.0.0.1:8000</text>
+
+  <!-- dashboard -->
+  <g text-anchor="middle">
+    <rect x="200" y="564" width="780" height="150" rx="14" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.3"/>
+    <text x="590" y="604" font-size="23" font-weight="600" fill="#0c447c">FlashFeed dashboard</text>
+    <text x="590" y="634" font-size="16.5" fill="#185fa5">static/index.html · charts with Finviz timeframes, SMAs and snapshot</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <rect x="226" y="658" width="104" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="278" y="679" fill="#0c447c">Screener</text>
+    <rect x="340" y="658" width="84" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="382" y="679" fill="#0c447c">News</text>
+    <rect x="434" y="658" width="168" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="518" y="679" fill="#0c447c">Social · keyword posts</text>
+    <rect x="612" y="658" width="84" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="654" y="679" fill="#0c447c">Charts</text>
+    <rect x="706" y="658" width="96" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="754" y="679" fill="#0c447c">Settings</text>
+    <rect x="812" y="658" width="144" height="32" rx="8" fill="#ffffff" stroke="#85b7eb"/>
+    <text x="884" y="679" fill="#0c447c">Stocktwits density</text>
+  </g>
+
+  <!-- legend / note -->
+  <g font-size="14" fill="#5f5e5a">
+    <path d="M200 768H240" stroke="#85837d" stroke-width="3"/>
+    <text x="252" y="773">all sources live · StockTwits needs no key (STOCKTWITS_ENABLED=0 turns it off)</text>
+    <text x="200" y="806">Sources and keywords are edited on the Settings page and saved in settings.json, so every browser sees the same lists.</text>
+    <text x="200" y="828">SEC needs SEC_USER_AGENT, X needs X_BEARER_TOKEN; Reddit works without keys, steadier with a free script app.</text>
+  </g>
+</svg>

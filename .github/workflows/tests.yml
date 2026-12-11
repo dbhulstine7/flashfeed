@@ -1,0 +1,23 @@
+# Runs the offline test suite on fresh Linux, Windows and macOS machines,
+# on the oldest and newest supported Python, to prove the project runs anywhere.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests (no packages to install, no API keys needed)
+        run: python -m unittest discover -s tests -v
