@@ -106,7 +106,7 @@ python -m unittest discover -s tests -v
 ```
 
 GitHub Actions runs the same tests on fresh Linux, Windows and macOS machines
-with Python 3.9 and 3.13 on every push (see `.github/workflows/tests.yml`).
+on every push (Python 3.9 and 3.13 on Windows and macOS, 3.10 and 3.13 on Linux) (see `.github/workflows/tests.yml`).
 
 ## What each page does
 
