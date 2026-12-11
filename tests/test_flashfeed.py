@@ -141,7 +141,7 @@ class ServerTests(unittest.TestCase):
     def test_page_is_served_in_demo_mode(self):
         status, body = self.call("/")
         self.assertEqual(status, 200)
-        self.assertIn("<title>", body)
+        self.assertIn("<title>FlashFeed</title>", body)
         self.assertIn('"finviz": false', body)       # tells the page to use its sample screener
 
     def test_finviz_routes_explain_demo_mode(self):
