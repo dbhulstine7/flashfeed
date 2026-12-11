@@ -6,50 +6,35 @@
 <title>FlashFeed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ---------- design tokens ---------- */
+/* ---------- design tokens ----------
+   ff1129: graphite and amber. Dark by default (the theme button switches to a warm paper light theme). */
 :root{
-  --bg:#f2f5fa; --chrome:#ffffff; --panel:#ffffff; --panel-2:#e9eef6;
-  --line:#d3dbe8; --line-soft:#e3e9f2;
-  --text:#0e1a2e; --muted:#586882;
-  --accent:#1a6fc4; --accent-ink:#ffffff; --accent-soft:rgba(26,111,196,.12);
-  --up:#0d7a52; --down:#c02f3a; --warn:#9a5d08;
-  --up-bg:rgba(13,122,82,.12); --down-bg:rgba(192,47,58,.11); --warn-bg:rgba(154,93,8,.13);
-  --row-hover:#edf3fb; --scrim:rgba(8,14,26,.45); --shadow:0 18px 50px rgba(14,26,46,.22);
-  --flash-up:rgba(13,122,82,.28); --flash-down:rgba(192,47,58,.26);
+  --bg:#f4f3ee; --chrome:#ffffff; --panel:#ffffff; --panel-2:#ebe9e2;
+  --line:#d9d5ca; --line-soft:#e9e6dd;
+  --text:#1c1a16; --muted:#6b665b;
+  --accent:#b8650a; --accent-ink:#ffffff; --accent-soft:rgba(184,101,10,.12);
+  --up:#0b7a4b; --down:#c1352d; --warn:#7646c2;
+  --up-bg:rgba(11,122,75,.12); --down-bg:rgba(193,53,45,.11); --warn-bg:rgba(118,70,194,.12);
+  --row-hover:#f6f1e6; --row-open:#fbf3e3; --scrim:rgba(20,16,8,.45); --shadow:0 18px 50px rgba(30,24,10,.18);
+  --flash-up:rgba(11,122,75,.26); --flash-down:rgba(193,53,45,.24);
   --s-sent:#6d4ed8; --s-msg:#0b7f94; --s-watch:#b45309; --s-none:#7b879b;
   --ma1:#1f6fd1; --ma2:#b0369c;
   --ma5:#5c940d; --ma10:#e8590c; --ma20:#1f6fd1; --ma30:#868e96; --ma50:#b0369c;
   --ma60:#0c8599; --ma90:#d6336c; --ma100:#8d6e63; --ma200:#212529; --ma250:#f08c00;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1729; --chrome:#1e293b; --panel:#131c30; --panel-2:#1a2539;
-    --line:#2f3d56; --line-soft:#222f47;
-    --text:#e6ebf4; --muted:#94a3b8;
-    --accent:#4aa3e6; --accent-ink:#04121f; --accent-soft:rgba(74,163,230,.16);
-    --up:#3fcf8e; --down:#f2707a; --warn:#e6b04a;
-    --up-bg:rgba(63,207,142,.14); --down-bg:rgba(242,112,122,.14); --warn-bg:rgba(230,176,74,.14);
-    --row-hover:#18233a; --scrim:rgba(3,7,15,.6); --shadow:0 18px 50px rgba(0,0,0,.5);
-    --flash-up:rgba(63,207,142,.32); --flash-down:rgba(242,112,122,.30);
-    --s-sent:#a78bfa; --s-msg:#3cc8dc; --s-watch:#f5b841; --s-none:#6a7fa6;
-    --ma1:#5aa9f0; --ma2:#e27bd0;
-    --ma5:#a9e34b; --ma10:#ff8a65; --ma20:#5aa9f0; --ma30:#ced4da; --ma50:#e27bd0;
-    --ma60:#66d9e8; --ma90:#f783ac; --ma100:#c8a27c; --ma200:#f8f9fa; --ma250:#ffa94d;
-    color-scheme:dark;
-  }
-}
 :root[data-theme="dark"]{
-  --bg:#0f1729; --chrome:#1e293b; --panel:#131c30; --panel-2:#1a2539;
-  --line:#2f3d56; --line-soft:#222f47;
-  --text:#e6ebf4; --muted:#94a3b8;
-  --accent:#4aa3e6; --accent-ink:#04121f; --accent-soft:rgba(74,163,230,.16);
-  --up:#3fcf8e; --down:#f2707a; --warn:#e6b04a;
-  --up-bg:rgba(63,207,142,.14); --down-bg:rgba(242,112,122,.14); --warn-bg:rgba(230,176,74,.14);
-  --row-hover:#18233a; --scrim:rgba(3,7,15,.6); --shadow:0 18px 50px rgba(0,0,0,.5);
-  --flash-up:rgba(63,207,142,.32); --flash-down:rgba(242,112,122,.30);
+  --bg:#0d0f12; --chrome:#14171b; --panel:#14171b; --panel-2:#1c2026;
+  --line:#2a2f37; --line-soft:#1d2127;
+  --text:#e9ebee; --muted:#8a919b;
+  --accent:#f2aa3a; --accent-ink:#1c1304; --accent-soft:rgba(242,170,58,.13);
+  --up:#33d391; --down:#ff6f6f; --warn:#c9a2ff;
+  --up-bg:rgba(51,211,145,.13); --down-bg:rgba(255,111,111,.13); --warn-bg:rgba(201,162,255,.13);
+  --row-hover:#181c21; --row-open:#1d1a14; --scrim:rgba(0,0,0,.6); --shadow:0 18px 50px rgba(0,0,0,.55);
+  --flash-up:rgba(51,211,145,.30); --flash-down:rgba(255,111,111,.28);
   --s-sent:#a78bfa; --s-msg:#3cc8dc; --s-watch:#f5b841; --s-none:#6a7fa6;
   --ma1:#5aa9f0; --ma2:#e27bd0;
   --ma5:#a9e34b; --ma10:#ff8a65; --ma20:#5aa9f0; --ma30:#ced4da; --ma50:#e27bd0;
@@ -566,58 +551,385 @@ textarea:focus{border-color:var(--accent)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .seg-btn.run::after{animation:none;transform:scaleX(0)}
 }
+
+/* =====================================================================
+   ff1129 ONE-PAGE LAYOUT
+   Everything on one scrolling page, laid out like Finviz's screener:
+   top bar, controls, filter grid, one row of view tabs, then the results.
+   ===================================================================== */
+body{height:auto;min-height:100%;overflow:auto;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13.5px}
+.app{display:block;height:auto}
+.main{display:block;min-height:100vh}
+.main.on-charts #fetch{display:inline-block}
+.main.on-charts .topbar .seg{display:inline-flex}
+.btn,.icon-btn,select,.seg,.seg-btn,input[type=search],input[type=number],.ghost{border-radius:6px}
+.btn{height:32px;padding:0 14px;font-size:13px}
+.icon-btn{width:32px;height:32px}
+.icon-btn.sm{width:30px;height:30px}
+select{height:30px;font-size:13px;background:var(--panel-2);border-color:transparent}
+select:hover{border-color:var(--line)}
+input[type=search],input[type=number]{height:30px;background:var(--panel-2);border-color:transparent;font-size:13px}
+.seg{background:var(--panel-2);border-color:transparent}
+.seg-btn{height:32px}
+.sel.on select{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;gap:16px;min-height:52px;padding:8px max(16px,calc((100vw - 1640px)/2));background:color-mix(in srgb,var(--chrome) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.topbar .brand{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0;border:0}
+.brand-name{font:800 18px/1 var(--mono);letter-spacing:-.04em;color:var(--text)}
+.bolt{width:18px;height:18px;fill:var(--accent)}
+.jump{position:relative;display:flex;align-items:center;flex:0 1 320px;min-width:180px}
+.jump .ico{position:absolute;left:10px;color:var(--muted);width:16px;height:16px;flex:none;pointer-events:none}
+.jump .ico svg{width:16px;height:16px}
+.jump input{width:100%;height:32px;padding:0 34px 0 34px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.jump kbd{position:absolute;right:8px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:600 11px var(--mono)}
+.status{margin-left:auto;gap:16px;font-size:12.5px}
+.top-acts{display:flex;align-items:center;gap:8px}
+
+/* page width, like Finviz's centered column */
+.console,.vtabs,.stage{max-width:1640px;margin-left:auto;margin-right:auto}
+.console{margin-top:12px;margin-bottom:0;padding:10px 12px 12px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--chrome)}
+@media (min-width:1672px){ .console,.vtabs,.stage{width:calc(100% - 32px)} }
+@media (max-width:1671px){ .console,.vtabs,.stage{margin-left:16px;margin-right:16px} }
+
+/* row 1: preset, order, signal, tickers, filters */
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.crow .field{gap:8px}
+.crow .field>label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.crow .field.grow{flex:1 1 260px}
+.crow .search{flex:1 1 auto}
+.w-preset select{width:250px}
+.crow #order{width:150px}
+.crow #signal{width:150px}
+.plus{font-size:18px;line-height:1;font-weight:500}
+.dirbtn{height:30px;display:inline-flex;align-items:center;gap:4px;padding:0 10px 0 6px;border:0;border-radius:6px;background:var(--panel-2);color:var(--text);font-size:12.5px;font-weight:600}
+.dirbtn:hover{background:var(--row-hover)}
+.dir-ic{display:inline-flex;transition:transform .15s}
+.dir-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ftoggle{height:30px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:transparent;font-weight:600;font-size:13px}
+.ftoggle:hover{background:var(--row-hover)}
+.ftoggle .chev{font-size:11px;color:var(--muted);transition:transform .15s}
+.ftoggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.badge{border-radius:4px}
+
+.p-form{margin:10px 0 0;padding:12px;background:var(--bg);border-radius:8px}
+.p-info{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--accent-soft)}
+.p-info .rule{background:var(--chrome)}
+
+/* row 2: filter groups, then the label + menu grid */
+.fpanel{display:block;padding:0;margin:10px 0 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent}
+.fgroups{position:relative;display:flex;justify-content:center;align-items:center;padding:10px 0 8px}
+.fg-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:var(--panel-2)}
+.fg{height:26px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.fg:hover{color:var(--text)}
+.fg[aria-selected="true"]{background:var(--chrome);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.fg i{font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:4px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;display:inline-grid;place-items:center}
+#f-clear{position:absolute;right:0}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 18px}
+.fcell{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.fcell>span:first-child{color:var(--muted);font-size:12px;font-weight:500;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcell .sel,.fcell select{width:100%}
+.fcell select{height:28px;font-size:12.5px}
+.fcell.on>span:first-child{color:var(--accent);font-weight:700}
+.fcell.on select{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:1380px){ .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:1120px){ .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:820px){ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .fgrid{grid-template-columns:minmax(0,1fr)} }
+
+/* row 3: one row of view tabs, full width */
+.vtabs{position:sticky;top:52px;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel-2);overflow:hidden}
+.vtab{position:relative;height:36px;padding:0 6px;border:0;border-right:1px solid var(--line-soft);background:transparent;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.vtab:nth-child(5){border-right:0}
+.vtab:nth-child(6){grid-column:7}
+.vtab:last-child{border-right:0}
+.vtabs::before{content:"";grid-column:6;grid-row:1;background:var(--line)}
+.vtab:hover{color:var(--text);background:var(--row-hover)}
+.vtab[aria-selected="true"]{color:var(--accent-ink);background:var(--accent)}
+.vtab:focus-visible{outline-offset:-3px}
+
+/* results */
+.stage{display:block;flex:none;min-height:0;overflow:visible;padding:0 0 24px}
+.cstage{overflow:visible;padding-top:16px}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 2px 8px}
+#count.rcount{color:var(--muted);font:500 12.5px var(--mono);white-space:nowrap}
+.rcount b{color:var(--text)}
+.rfilters{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.rfilters:empty{display:none}
+.fchip{height:24px;display:inline-flex;align-items:center;gap:5px;padding:0 4px 0 9px;border:1px solid var(--line);border-radius:999px;background:var(--chrome);color:var(--muted);font-size:12px}
+.fchip b{color:var(--text);font-weight:600}
+.fchip span{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:13px;line-height:1}
+.fchip:hover{border-color:var(--accent)}
+.fchip:hover span{background:var(--accent);color:var(--accent-ink)}
+.rright{margin-left:auto;display:flex;align-items:center;gap:14px}
+#updated{font-size:12px}
+.rows{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}
+.rows select{height:28px;width:70px}
+.ptop{display:inline-flex;align-items:center;gap:4px}
+.ptop:empty{display:none}
+.pnum{min-width:56px;text-align:center;font:600 12.5px var(--mono)}
+.pstep{width:28px;height:28px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text)}
+.pstep:hover:not([disabled]){border-color:var(--accent);color:var(--accent)}
+.pstep[disabled]{opacity:.35;cursor:default}
+.pstep svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.tablewrap{flex:none;min-height:0;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:10px;background:var(--chrome)}
+.stage.grid-mode .tablewrap{border:0;background:transparent;overflow:visible}
+th{position:static;background:var(--panel-2);font-size:11.5px;letter-spacing:.02em;text-transform:uppercase}
+.th-in{padding:9px 12px;text-transform:inherit;letter-spacing:inherit}
+td{height:34px;padding:0 12px;font-size:13px}
+td:not(.l){font-family:var(--mono);font-size:12.5px}
+th.c-no,td.c-no{width:46px;min-width:46px;background:var(--chrome)}
+th.c-no{background:var(--panel-2)}
+th.c-tk,td.c-tk{left:46px;background:var(--chrome)}
+th.c-tk{background:var(--panel-2)}
+tbody tr:nth-child(even of :not(.xrow)) td{background:color-mix(in srgb,var(--panel-2) 35%,var(--chrome))}
+tbody tr:hover td,tbody tr:focus-within td{background:var(--row-hover)}
+tbody tr.open td{background:var(--row-open);border-bottom-color:transparent}
+tbody tr.open td.c-no{box-shadow:inset 3px 0 0 var(--accent)}
+.tk{color:var(--accent);font-family:var(--mono);font-size:13px}
+.tk::after{content:"▸";display:inline-block;margin-left:6px;color:var(--muted);font-size:10px;transition:transform .15s;opacity:0}
+tbody tr:hover .tk::after,.tk[aria-expanded="true"]::after{opacity:1}
+.tk[aria-expanded="true"]::after{transform:rotate(90deg);color:var(--accent)}
+.chip{border-radius:4px;font-size:11.5px}
+
+/* the row expansion: chart, stats and headlines right under the clicked row */
+tr.xrow,tr.xrow:hover{cursor:default}
+tr.xrow>td.xcell,tr.xrow:hover>td.xcell{height:auto;padding:0;background:var(--row-open)!important;border-bottom:1px solid var(--line);white-space:normal;text-align:left;font-family:inherit;font-size:13px}
+.xcell #dr-body{position:sticky;left:0;width:var(--wrapw,100%);max-width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:20px 26px;padding:14px 18px 18px}
+.xcell #dr-body.fresh{animation:xin .18s ease-out}
+@keyframes xin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.x-col{min-width:0}
+.xcell .dr-head{align-items:flex-start;flex-wrap:wrap}
+.xcell .dr-head h2{font:800 22px/1.1 var(--mono);letter-spacing:-.03em}
+.xcell .dr-co{font-size:14px}
+.xcell .dr-price{margin:0 0 0 auto;gap:10px}
+.xcell .dr-price .big{font:700 24px var(--mono)}
+.x-tools{display:flex;align-items:center;gap:14px;margin-top:12px}
+.x-tools .readout{flex:1;margin:0}
+.xcell .chart{margin-top:6px}
+.xcell .chart svg{max-height:190px}
+.xcell .dr-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.xcell .stats{margin:0;grid-template-columns:repeat(2,1fr)}
+.xcell .stats div{background:var(--chrome)}
+.xcell h3{margin:16px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.xcell h3.first{margin-top:0}
+.xcell .news li{padding:8px 0}
+.xcell .news p{font-size:13px}
+.ghosty{background:transparent}
+@media (max-width:1100px){ .xcell #dr-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .x-main{grid-column:1/-1} }
+@media (max-width:680px){ .xcell #dr-body{grid-template-columns:minmax(0,1fr)} }
+
+/* bottom pager */
+.pager{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;margin-top:4px;background:var(--bg);border-top:1px solid var(--line-soft)}
+.pager:empty{display:none}
+.stage.grid-mode .pager{margin:4px 0 0;padding-left:2px;padding-right:2px}
+.pall{font:500 12px var(--mono);color:var(--muted)}
+.pnums{display:flex;align-items:center;gap:4px}
+.pn{min-width:30px;height:28px;padding:0 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);font:600 12.5px var(--mono)}
+.pn:hover{border-color:var(--line)}
+.pn[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.pgap{color:var(--muted);padding:0 2px}
+.pgo{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}
+.pgo input{width:64px;height:28px}
+
+/* Charts tab */
+.gtools{padding:0 2px 6px;gap:8px 16px}
+.gtools .range button{height:28px}
+.grid{padding:4px 0}
+.gcard{border-radius:10px}
+.g-tk{font-family:var(--mono)}
+
+/* pages that used to have their own sidebar entry */
+.sviews{display:none}
+.c-head h1{font-family:var(--mono);letter-spacing:-.03em}
+.cbox{flex:none;height:clamp(380px,60vh,640px)}
+.c-nav{margin-bottom:10px}
+.feed,.card{border-radius:10px}
+
+@media (max-width:1180px){
+  .vtabs{grid-template-columns:repeat(11,minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none}
+  .vtabs::before{display:none}
+  .vtab:nth-child(6){grid-column:auto}
+  .vtab{padding:0 14px}
+  .vtab:nth-child(5){border-right:2px solid var(--line)}
+}
+@media (max-width:860px){
+  .topbar{padding:8px 12px;gap:8px 10px}
+  .jump{order:3;flex:1 1 100%}
+  .status{margin-left:auto;width:auto;gap:10px}
+  .status .stat:first-child{display:none}
+  .console,.vtabs,.stage{margin-left:10px;margin-right:10px}
+  .topbar{position:static}
+  .vtabs{top:0}
+  .crow .field{flex:1 1 100%}
+  .crow .field .sel{flex:1}
+  .crow .field select,.w-preset select,.crow #order,.crow #signal{width:100%}
+  .crow .field>label{min-width:64px}
+  #f-clear{position:static;margin-left:10px}
+  .fgroups{justify-content:flex-start;overflow-x:auto}
+  .stage{padding:0 0 16px}
+  .rright{margin-left:0;width:100%;justify-content:space-between}
+  .tablewrap{overflow-y:hidden}
+  .pgo{display:none}
+}
+/* ---------- portfolio ---------- */
+:root{--star:var(--accent)}
+.star{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 2px 0 -6px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);vertical-align:middle;opacity:.5;flex:0 0 auto}
+.star svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.star:hover{opacity:1;color:var(--star);background:var(--row-hover)}
+.star[aria-pressed="true"]{opacity:1;color:var(--star)}
+.star[aria-pressed="true"] svg{fill:currentColor}
+tr.mine td.c-no{box-shadow:inset 3px 0 0 var(--star)}
+.gcard.mine .g-tk::before{content:"★ ";color:var(--star)}
+.c-head .star{width:34px;height:34px;margin:0 0 0 -8px;align-self:center}
+.vtab .nbadge{margin-left:6px;min-width:18px;height:18px;font-size:11px;vertical-align:1px}
+.vtab[data-tab="portfolio"] svg{width:13px;height:13px;margin:0 5px -1px 0;fill:currentColor;stroke:none}
+.c-head .star svg{width:21px;height:21px}
+#dr-star[aria-pressed="true"]{color:var(--star);border-color:var(--star)}
+#dr-star svg{width:15px;height:15px;margin:0 6px -2px 0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#dr-star[aria-pressed="true"] svg{fill:currentColor}
+.nbadge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--down);color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center}
+.bell{position:relative}
+.bell .bcount{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--down);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.bell.ring svg{animation:ring .9s ease-in-out 2;transform-origin:50% 15%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.toast.act{pointer-events:auto}
+.toast button{margin-left:14px;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+.pstrip{display:flex;align-items:center;gap:6px;max-width:1640px;margin:12px auto 0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--chrome);overflow-x:auto;scrollbar-width:thin;flex:0 0 auto}
+@media (min-width:1672px){ .pstrip{width:calc(100% - 32px)} }
+@media (max-width:1671px){ .pstrip{margin-left:16px;margin-right:16px} }
+.pstrip .ps{font-family:var(--mono);font-size:12px}
+.ps-lab{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 6px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;flex:0 0 auto}
+.ps-lab svg{width:15px;height:15px;fill:var(--star);stroke:var(--star);stroke-width:1.6;stroke-linejoin:round}
+.ps-lab:hover{color:var(--text);background:var(--row-hover)}
+.ps{position:relative;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);white-space:nowrap;font-size:12.5px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ps b{color:var(--accent);font-weight:700}
+.ps:hover{border-color:var(--accent)}
+.ps[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.ps.hot::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--chrome)}
+.ps-add{height:28px;padding:0 10px;border:1px dashed var(--line);border-radius:7px;background:none;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.ps-add:hover{color:var(--accent);border-color:var(--accent)}
+
+.pf-add input[type=number]{width:118px}
+.pf-err{color:var(--down);font-size:12.5px;font-weight:600}
+.pf-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pf-wrap{flex:0 0 auto;min-height:0;margin-top:14px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--chrome)}
+.pf-wrap th{background:var(--chrome)}
+.pf-wrap td.c-tk,.pf-wrap th.c-tk{position:sticky;left:0;z-index:1;background:var(--chrome)}
+.pf-wrap th.c-tk{z-index:3}
+.pf-wrap tbody tr{cursor:pointer}
+.pf-wrap tbody tr:hover td{background:var(--row-hover)}
+.pf-wrap tr.pf-edit,.pf-wrap tr.pf-edit:hover td{cursor:default;background:var(--panel-2)}
+.pf-wrap tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--line)}
+.pf-tk{display:inline-flex;align-items:center;gap:2px}
+.pf-wrap small{color:var(--muted);font-size:12px;margin-left:4px}
+.r52m{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:var(--panel-2);vertical-align:middle}
+.r52m i{position:absolute;top:-3px;width:3px;height:12px;border-radius:2px;background:var(--accent);transform:translateX(-50%)}
+.lv{display:inline-flex;gap:8px;font-size:12.5px;color:var(--muted)}
+.lv b{color:var(--text);font-weight:600}
+.lbtn{height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:transparent;font-size:12.5px;font-weight:600}
+.lbtn:hover{background:var(--row-hover)}
+.lbtn+.lbtn{margin-left:6px}
+.lbtn.danger{color:var(--down)}
+tr.pf-edit td{height:auto;padding:14px;text-align:left;white-space:normal}
+.pf-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;position:sticky;left:14px;max-width:calc(100vw - 120px)}
+.pf-form .f input{width:120px;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.pf-form .f.wide input{width:220px}
+.pf-form .chk{align-self:center}
+.pf-form .acts{display:flex;gap:8px;align-items:center}
+.pf-cards{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-width:none;margin-top:14px}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.card-head h2{margin:0 auto 0 0}
+.al-list{list-style:none;margin:8px 0 0;padding:0;max-height:520px;overflow:auto;border:1px solid var(--line-soft);border-radius:10px}
+.al-list li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line-soft)}
+.al-list li:last-child{border-bottom:0}
+.al-list li.unseen{background:var(--accent-soft)}
+.al-list li.fday{display:block;padding:6px 12px;background:var(--panel-2);color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.al-list li.none{display:block;padding:28px 12px;color:var(--muted);text-align:center}
+.al-list li.none b{display:block;margin-bottom:4px;color:var(--text);font-size:15px}
+.al-ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.al-ic.up{background:var(--up-bg);color:var(--up)} .al-ic.down{background:var(--down-bg);color:var(--down)} .al-ic.test{background:var(--panel-2);color:var(--muted)}
+.al-t{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.al-t .tkb{margin-right:6px}
+.al-b{grid-column:2/-1;color:var(--muted);font-size:12.5px}
+.al-list time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:10px}
+.rules .f input{width:100%;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.rules .chk,.rules .hint,.rules .acts{grid-column:1/-1;margin:0}
+.rules .acts{display:flex;align-items:center;gap:10px}
+.nrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.nrow:last-child{border-bottom:0}
+.nrow>span{flex:1;min-width:0}
+.nrow small{display:block;color:var(--muted);font-size:12.5px}
+.nrow small code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel-2);padding:1px 5px;border-radius:4px}
+.nrow .chip{flex:0 0 auto}
+.nrow .lbtn{flex:0 0 auto}
+@media (max-width:1180px){ .pf-tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .pf-cards{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:860px){ .pstrip{margin-left:10px;margin-right:10px} .pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .pf-form{max-width:calc(100vw - 60px)} .rules{grid-template-columns:minmax(0,1fr)} }
+
+.pf-wrap td{padding:0 11px}
+.pf-wrap .th-in{padding:11px}
+.pf-wrap td.l .ellip{max-width:220px}
+.card .rules .f+.f,.card .rules .f+.chk{margin-top:0}
+#portfolio .c-head{margin-top:16px}
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="side" id="side" aria-label="Main navigation">
-    <div class="brand">
-      <div class="brand-name"><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>FlashFeed</div>
-      <div class="brand-sub">Financial Intelligence</div>
-    </div>
-    <nav class="nav" aria-label="Pages">
-      <button class="nav-item" data-page="News"><span class="ico" data-icon="news"></span>News</button>
-      <button class="nav-item" data-page="Screener" aria-current="page"><span class="ico" data-icon="search"></span>Screener</button>
-      <button class="nav-item" data-page="Social"><span class="ico" data-icon="chat"></span>Social</button>
-      <button class="nav-item" data-page="Charts"><span class="ico" data-icon="bars"></span>Charts</button>
-      <button class="nav-item" data-page="Momentum"><span class="ico" data-icon="trend"></span>Momentum</button>
-      <button class="nav-item" data-page="Correlation"><span class="ico" data-icon="link"></span>Correlation</button>
-    </nav>
-    <div class="nav-foot">
-      <button class="nav-item" data-page="Sentiment"><span class="ico" data-icon="smile"></span>Sentiment</button>
-      <button class="nav-item" data-page="Settings"><span class="ico" data-icon="gear"></span>Settings</button>
-    </div>
-  </aside>
-
   <div class="main" id="mainwrap">
     <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" data-icon-btn="menu"></button>
-      <button class="btn btn-primary" id="fetch">Fetch</button>
-      <div class="seg">
-        <span class="sel"><select id="interval" aria-label="Refresh interval">
-          <option value="10">10s</option><option value="30">30s</option><option value="60">1m</option><option value="120">2m</option>
-          <option value="300">5m</option><option value="600">10m</option><option value="1800">30m</option>
-        </select></span>
-        <button class="seg-btn" id="auto" aria-pressed="false" title="Fetch automatically on the chosen interval">Auto</button>
-      </div>
+      <div class="brand"><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="brand-name">FlashFeed</span></div>
+      <form class="jump" id="jump" role="search" autocomplete="off">
+        <span class="ico" data-icon="search"></span>
+        <input type="text" id="jump-q" list="c-tks" maxlength="10" placeholder="Open a ticker's chart…" aria-label="Open a ticker's full chart" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+        <kbd>/</kbd>
+      </form>
       <div class="status">
         <span class="stat"><i class="dot up"></i><span id="articles">0 articles</span></span>
         <span class="stat"><i class="dot" id="mdot"></i><span id="mtext">Market closed</span></span>
+        <button class="pill" id="sample" type="button">Sample data</button>
+      </div>
+      <div class="top-acts">
+        <button class="btn btn-primary" id="fetch">Fetch</button>
+        <div class="seg">
+          <span class="sel"><select id="interval" aria-label="Refresh interval">
+            <option value="10">10s</option><option value="30">30s</option><option value="60">1m</option><option value="120">2m</option>
+            <option value="300">5m</option><option value="600">10m</option><option value="1800">30m</option>
+          </select></span>
+          <button class="seg-btn" id="auto" aria-pressed="false" title="Fetch automatically on the chosen interval">Auto</button>
+        </div>
+        <button class="icon-btn bell" id="bell" type="button" aria-label="Alerts. Open the Portfolio page" title="Portfolio alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="bcount" id="bell-n" hidden></span></button>
         <button class="icon-btn" id="theme" aria-label="Switch color theme"></button>
       </div>
     </header>
+    <nav class="pstrip" id="pstrip" aria-label="Your portfolio" hidden></nav>
 
-    <main class="stage" id="screener">
-      <div class="title-row">
-        <h1>Market Screener</h1>
-        <button class="pill" id="sample" type="button">Sample data</button>
-        <div class="meta"><span id="updated"></span><span id="count" aria-live="polite">0 tickers</span></div>
+    <section class="console" id="console" aria-label="Screener controls">
+      <div class="crow" role="search">
+        <div class="field">
+          <label for="p-list">Preset</label>
+          <span class="sel w-preset"><select id="p-list"></select></span>
+          <button class="icon-btn sm" id="p-add" type="button" aria-expanded="false" aria-controls="p-form" title="Add a preset from a Finviz screener link"><span class="plus" aria-hidden="true">+</span></button>
+        </div>
+        <div class="field">
+          <label for="order">Order by</label>
+          <span class="sel"><select id="order"></select></span>
+          <button class="dirbtn" id="dir" type="button" aria-label="Sort direction: ascending" title="Toggle sort direction"></button>
+        </div>
+        <div class="field">
+          <label for="signal">Signal</label>
+          <span class="sel"><select id="signal"></select></span>
+        </div>
+        <div class="field grow">
+          <label for="q">Tickers</label>
+          <div class="search"><input type="search" id="q" placeholder="Filter by ticker or company" aria-label="Filter the results by ticker or company" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <button class="icon-btn" id="reset" aria-label="Reset view" title="Reset preset, signal, order, tickers and filters"></button>
+        <button class="ftoggle" id="ftoggle" type="button" aria-expanded="true" aria-controls="fpanel">Filters<span class="badge" id="fbadge" hidden>0</span><span class="chev" aria-hidden="true">▾</span></button>
       </div>
 
-      <div class="presets">
-        <span class="p-label" id="p-label">Presets</span>
-        <div class="p-list" id="p-list" role="group" aria-labelledby="p-label"></div>
-      </div>
       <form class="p-form" id="p-form" novalidate hidden>
         <label class="f"><span>Preset name</span><input type="text" id="p-name" maxlength="48" placeholder="Optional" autocomplete="off"></label>
         <label class="f"><span>Finviz screener link</span><input type="text" id="p-url" inputmode="url" placeholder="https://elite.finviz.com/screener?v=111&amp;f=sh_relvol_o2&amp;o=-change" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -628,41 +940,38 @@ textarea:focus{border-color:var(--accent)}
       </form>
       <div class="p-info" id="p-info" hidden></div>
 
-      <div class="bar" role="search">
-        <div class="field">
-          <label for="signal">Signal</label>
-          <span class="sel"><select id="signal"></select></span>
+      <div class="fpanel" id="fpanel">
+        <div class="fgroups">
+          <div class="fg-tabs" role="tablist" aria-label="Filter groups" id="fgroups"></div>
+          <button class="linkish" id="f-clear" type="button" hidden>Clear filters</button>
         </div>
-        <div class="field">
-          <label for="order">Order</label>
-          <span class="sel"><select id="order"></select></span>
-          <button class="icon-btn" id="dir" aria-label="Sort direction: ascending" title="Toggle sort direction"></button>
-        </div>
-        <div class="search"><input type="search" id="q" placeholder="Search tickers..." aria-label="Search tickers or companies" autocomplete="off" spellcheck="false"></div>
-        <button class="icon-btn" id="reset" aria-label="Reset view" title="Reset preset, signal, order, search and filters"></button>
+        <div class="fgrid" id="fgrid"></div>
       </div>
+    </section>
 
-      <div class="frow">
-        <button class="ghost" id="ftoggle" aria-expanded="false" aria-controls="fpanel"><span class="chev" aria-hidden="true">▸</span>Filters<span class="badge" id="fbadge" hidden>0</span></button>
-      </div>
-      <div class="fpanel" id="fpanel" hidden>
-        <label class="f"><span>Sector</span><span class="sel"><select id="f-sector"></select></span></label>
-        <label class="f"><span>Market cap</span><span class="sel"><select id="f-cap">
-          <option value="">Any</option><option value="mega">Mega (over $200B)</option><option value="large">Large ($10B to $200B)</option>
-          <option value="mid">Mid ($2B to $10B)</option><option value="small">Small (under $2B)</option></select></span></label>
-        <label class="f"><span>Change</span><span class="sel"><select id="f-chg">
-          <option value="">Any</option><option value="up">Gainers</option><option value="down">Losers</option></select></span></label>
-        <label class="f"><span>Price min</span><input type="number" id="f-pmin" inputmode="decimal" min="0" step="any" placeholder="0"></label>
-        <label class="f"><span>Price max</span><input type="number" id="f-pmax" inputmode="decimal" min="0" step="any" placeholder="Any"></label>
-        <button class="btn" id="f-clear" type="button">Clear filters</button>
-      </div>
+    <nav class="vtabs" role="tablist" aria-label="Views" id="tabs">
+      <button class="vtab" role="tab" data-tab="overview">Overview</button>
+      <button class="vtab" role="tab" data-tab="valuation">Valuation</button>
+      <button class="vtab" role="tab" data-tab="technical">Technical</button>
+      <button class="vtab" role="tab" data-tab="sentiment">Sentiment</button>
+      <button class="vtab" role="tab" data-tab="charts">Charts</button>
+      <button class="vtab" role="tab" data-tab="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Portfolio<span class="nbadge" id="nav-pf-n" hidden></span></button>
+      <button class="vtab" role="tab" data-tab="quote">Quote</button>
+      <button class="vtab" role="tab" data-tab="news">News</button>
+      <button class="vtab" role="tab" data-tab="posts">Social</button>
+      <button class="vtab" role="tab" data-tab="density">Stocktwits</button>
+      <button class="vtab" role="tab" data-tab="settings">Settings</button>
+    </nav>
 
-      <div class="tabs" role="tablist" aria-label="Screener views" id="tabs">
-        <button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="tablewrap">Overview</button>
-        <button class="tab" role="tab" id="tab-valuation" data-tab="valuation" aria-controls="tablewrap">Valuation</button>
-        <button class="tab" role="tab" id="tab-technical" data-tab="technical" aria-controls="tablewrap">Technical</button>
-        <button class="tab" role="tab" id="tab-sentiment" data-tab="sentiment" aria-controls="tablewrap">Sentiment</button>
-        <button class="tab" role="tab" id="tab-charts" data-tab="charts" aria-controls="tablewrap">Charts</button>
+    <main class="stage" id="screener" aria-label="Screener results">
+      <div class="rbar">
+        <span class="rcount" id="count" aria-live="polite">Loading…</span>
+        <span class="rfilters" id="rfilters"></span>
+        <span class="rright">
+          <span id="updated"></span>
+          <label class="rows" id="rows-l"><span>Rows</span><span class="sel"><select id="rows" aria-label="Rows per page"><option>20</option><option>50</option><option>100</option></select></span></label>
+          <span class="ptop" id="pager-top"></span>
+        </span>
       </div>
 
       <div class="gtools" id="gtools" hidden>
@@ -687,6 +996,60 @@ textarea:focus{border-color:var(--accent)}
       </div>
 
       <div class="pager" id="pager"></div>
+    </main>
+
+    <main class="stage cstage" id="portfolio" aria-labelledby="pf-title" hidden>
+      <div class="c-head">
+        <h1 id="pf-title" tabindex="-1">Portfolio</h1>
+        <span class="c-co" id="pf-sub"></span>
+        <span class="c-live"><i class="pulse" id="pf-pulse"></i><span id="pf-status">Connecting</span></span>
+      </div>
+      <form class="bar c-tools pf-add" id="pf-add" novalidate>
+        <div class="field">
+          <label for="pf-tk">Add a stock</label>
+          <input type="text" id="pf-tk" list="c-tks" maxlength="10" placeholder="Ticker" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+        </div>
+        <div class="field"><label for="pf-sh">Shares</label><input type="number" id="pf-sh" inputmode="decimal" min="0" step="any" placeholder="Optional"></div>
+        <div class="field"><label for="pf-cost">Cost per share</label><input type="number" id="pf-cost" inputmode="decimal" min="0" step="any" placeholder="Optional"></div>
+        <button class="btn btn-primary" type="submit">Add</button>
+        <span class="pf-err" id="pf-err" role="alert" hidden></span>
+      </form>
+      <dl class="dens pf-tiles" id="pf-tiles"></dl>
+      <div class="pf-wrap" id="pf-wrap">
+        <table id="pf-tbl" aria-label="Portfolio stocks"></table>
+        <div class="empty" id="pf-empty" hidden></div>
+      </div>
+      <div class="set pf-cards">
+        <div class="set-col">
+          <section class="card" id="pf-alert-card" aria-labelledby="pf-h-al">
+            <div class="card-head"><h2 id="pf-h-al">Alerts</h2>
+              <button class="lbtn" type="button" id="pf-seen">Mark all read</button><button class="lbtn" type="button" id="pf-clear">Clear list</button></div>
+            <p class="hint" id="pf-al-hint"></p>
+            <ul class="al-list" id="pf-alerts" aria-live="polite"></ul>
+          </section>
+        </div>
+        <div class="set-col">
+          <section class="card" aria-labelledby="pf-h-rules">
+            <h2 id="pf-h-rules">Alert rules</h2>
+            <p class="hint">For every stock in the list. 0 turns a rule off. Price levels for one stock are set with its Edit button.</p>
+            <form class="rules" id="pf-rules" novalidate>
+              <label class="chk"><input type="checkbox" id="pr-on"><span>Alerts on</span></label>
+              <label class="f"><span>Up or down on the day, %</span><input type="number" id="pr-day" inputmode="decimal" min="0" step="0.5"></label>
+              <label class="f"><span>Volume, times average</span><input type="number" id="pr-vol" inputmode="decimal" min="0" step="0.5"></label>
+              <label class="f"><span>Fast move, %</span><input type="number" id="pr-fast" inputmode="decimal" min="0" step="0.25"></label>
+              <label class="f"><span>Fast move window, minutes</span><input type="number" id="pr-win" inputmode="numeric" min="2" max="120" step="1"></label>
+              <label class="chk"><input type="checkbox" id="pr-hl"><span>New 52-week high or low</span></label>
+              <p class="hint" id="pr-explain"></p>
+              <div class="acts"><button class="btn btn-primary" type="submit">Save rules</button><span class="set-msg" id="pr-msg" role="status" aria-live="polite"></span></div>
+            </form>
+          </section>
+          <section class="card" aria-labelledby="pf-h-notify">
+            <h2 id="pf-h-notify">Where alerts go</h2>
+            <div id="pf-notify"></div>
+          </section>
+        </div>
+      </div>
+      <p class="c-foot" id="pf-foot"></p>
     </main>
 
     <main class="stage cstage" id="news" aria-labelledby="n-title" hidden>
@@ -718,7 +1081,7 @@ textarea:focus{border-color:var(--accent)}
         <span class="c-pos" id="c-pos" aria-live="polite"></span>
       </nav>
       <div class="c-head">
-        <h1 id="c-title" tabindex="-1">MSFT</h1>
+        <button class="star" id="c-star" type="button" aria-pressed="false"></button><h1 id="c-title" tabindex="-1">MSFT</h1>
         <span class="c-co" id="c-co"></span>
         <span class="c-quote" id="c-quote"></span>
         <span class="c-live"><i class="pulse" id="c-pulse"></i><span id="c-status">Connecting</span></span>
@@ -903,8 +1266,7 @@ textarea:focus{border-color:var(--accent)}
   </div>
 </div>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-hidden="true"><div id="dr-body"></div></aside>
+<div class="dr-park" id="drawer" hidden><div id="dr-body"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -915,7 +1277,8 @@ textarea:focus{border-color:var(--accent)}
    Map of this file (search for the capitalised headings):
      DATA CONTRACT ........ where data comes from (CONFIG) and its shape
      SAMPLE DATA .......... built-in sample tickers used in demo mode
-     COLUMNS / STATE ...... table columns for each screener view; app state
+     COLUMNS .............. table columns for each screener view
+     FILTERS / STATE ...... the Finviz-style filter grid; app state
      PRESETS .............. Finviz-style filter presets (f=, s=, o=)
      RENDER ............... draws the screener tables
      FETCH + AUTO ......... loading the screener and the auto-refresh timer
@@ -926,6 +1289,7 @@ textarea:focus{border-color:var(--accent)}
      NEWS ................. wire and keyword headlines from /api/feed
      SOCIAL: KEYWORD POSTS  X and Reddit posts from /api/posts
      SETTINGS ............. edit sources, keywords and filters (/api/settings)
+     PORTFOLIO ............ starred stocks, P/L, alert rules and alerts (/api/portfolio)
      INTERACTIONS / INIT .. event wiring, theme, and start-up
    Everything lives inside one function so nothing leaks into the global scope.
    ===================================================================== */
@@ -964,7 +1328,10 @@ const CONFIG = {
   NEWS_URL: LIVE_FINVIZ ? API_BASE + '/api/news' : null,           // stored headlines for the ticker drawer
   FEED_URL: API_BASE == null ? null : API_BASE + '/api/feed',      // News page: wire and keyword headlines
   POSTS_URL: API_BASE == null ? null : API_BASE + '/api/posts',    // Social > Keyword posts: X and Reddit
-  SETTINGS_URL: API_BASE == null ? null : API_BASE + '/api/settings'  // Settings page lists, GET and POST
+  SETTINGS_URL: API_BASE == null ? null : API_BASE + '/api/settings',  // Settings page lists, GET and POST
+  PORTFOLIO_URL: API_BASE == null || !SOURCES.portfolio ? null : API_BASE + '/api/portfolio',   // your stocks, quotes and alerts, GET and POST
+  ALERTS_TEST_URL: API_BASE == null ? null : API_BASE + '/api/alerts/test',
+  ALERTS_CLEAR_URL: API_BASE == null ? null : API_BASE + '/api/alerts/clear'
 };
 
 /* ---------- utilities ---------- */
@@ -1007,7 +1374,8 @@ const ICONS = {
   up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   left:'<path d="m14.5 6-6 6 6 6"/>',
   right:'<path d="m9.5 6 6 6-6 6"/>',
-  magnifier:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'
+  magnifier:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  star:'<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
@@ -1222,7 +1590,7 @@ const meter = v => {
 };
 const numCol = (key, label, d = 2) => ({ key, label, cell: r => fmtN(r[key], d) });
 const pctCol = (key, label, color = true, d = 2) => ({ key, label, cell: r => r[key] == null ? '–' : color ? `<span class="${sc(r[key])}">${fmtP(r[key], d)}</span>` : fmtP(r[key], d) });
-const TK      = { key: 'ticker', label: 'Ticker', left: true, cls: 'c-tk', cell: r => `<button class="tk" data-open="${esc(r.ticker)}" aria-label="${esc(r.ticker)}, open details">${esc(r.ticker)}</button>` };
+const TK      = { key: 'ticker', label: 'Ticker', left: true, cls: 'c-tk', cell: r => `${starBtn(r.ticker)}<button class="tk" data-open="${esc(r.ticker)}" aria-expanded="false" aria-label="${esc(r.ticker)}, show chart and details below">${esc(r.ticker)}</button>` };
 const PRICE   = numCol('price', 'Price');
 const CHANGE  = pctCol('change', 'Change');
 const VOLUME  = { key: 'volume', label: 'Volume', cell: r => fmtVol(r.volume) };
@@ -1255,21 +1623,91 @@ const TABS = {
 };
 const TEXT_KEYS = new Set(['ticker', 'company', 'sector', 'industry']);
 const ORDER = [['ticker','Ticker'],['price','Price'],['change','Change %'],['volume','Volume'],['marketCap','Market Cap'],['avgSentiment','Avg Sentiment'],['socialSentiment','Social Sent.'],['messages','Messages'],['newsCount','News Count'],['sector','Sector']];
-const SIGNAL_OPTS = [['none','None'],['bullish','Social Bullish'],['bearish','Social Bearish'],['volume','Unusual Volume']];
+const SIGNAL_OPTS = [['none','None'],['portfolio','In my portfolio'],['bullish','Social Bullish'],['bearish','Social Bearish'],['volume','Unusual Volume']];
+
+/* =====================================================================
+   FILTERS
+   Finviz-style filter grid. Each filter is a field and a list of options;
+   an option is [value, label, test]. Sector and Industry take their
+   options from the snapshot. Grouped like Finviz's Descriptive /
+   Fundamental / Technical tabs, plus Sentiment for the Stocktwits fields.
+   ===================================================================== */
+const ok = v => v != null && !Number.isNaN(v);
+const over = n => v => ok(v) && v > n, under = n => v => ok(v) && v < n, btw = (a, b) => v => ok(v) && v >= a && v < b;
+const pctOpts = (word, steps) => [['a', 'Above ' + word, over(0)], ['b', 'Below ' + word, under(0)],
+  ...steps.flatMap(n => [['a' + n, `${n}% above ${word}`, over(n)], ['b' + n, `${n}% below ${word}`, under(-n)]])];
+const sentOpts = [['bull', 'Bullish (+0.35 and up)', over(0.349)], ['pos', 'Positive', over(0)], ['neu', 'Neutral (±0.10)', btw(-0.1, 0.1001)], ['neg', 'Negative', under(0)], ['bear', 'Bearish (−0.35 and down)', under(-0.349)]];
+const growthOpts = [['pos', 'Positive (over 0%)', over(0)], ['o10', 'Over 10%', over(10)], ['o20', 'Over 20%', over(20)], ['o30', 'Over 30%', over(30)], ['neg', 'Negative (under 0%)', under(0)]];
+const FDEFS = [
+  { id: 'sector', g: 'desc', label: 'Sector', key: 'sector', dyn: true },
+  { id: 'industry', g: 'desc', label: 'Industry', key: 'industry', dyn: true },
+  { id: 'cap', g: 'desc', label: 'Market Cap.', key: 'marketCap', opts: [['mega', 'Mega ($200B and up)', over(200e9)], ['large', 'Large ($10B to $200B)', btw(10e9, 200e9)], ['mid', 'Mid ($2B to $10B)', btw(2e9, 10e9)], ['small', 'Small (under $2B)', under(2e9)], ['largeover', '+Large (over $10B)', over(10e9)], ['midover', '+Mid (over $2B)', over(2e9)]] },
+  { id: 'price', g: 'desc', label: 'Price $', key: 'price', opts: [['u10', 'Under $10', under(10)], ['u50', 'Under $50', under(50)], ['10to50', '$10 to $50', btw(10, 50)], ['50to100', '$50 to $100', btw(50, 100)], ['o100', 'Over $100', over(100)], ['o500', 'Over $500', over(500)]] },
+  { id: 'chg', g: 'desc', label: 'Change', key: 'change', opts: [['up', 'Up', over(0)], ['u2', 'Up 2% or more', over(1.999)], ['u5', 'Up 5% or more', over(4.999)], ['down', 'Down', under(0)], ['d2', 'Down 2% or more', under(-1.999)], ['d5', 'Down 5% or more', under(-4.999)]] },
+  { id: 'vol', g: 'desc', label: 'Current Volume', key: 'volume', opts: [['o100k', 'Over 100K', over(1e5)], ['o500k', 'Over 500K', over(5e5)], ['o1m', 'Over 1M', over(1e6)], ['o5m', 'Over 5M', over(5e6)], ['o10m', 'Over 10M', over(1e7)]] },
+  { id: 'avgvol', g: 'desc', label: 'Avg Volume', key: 'avgVolume', opts: [['o100k', 'Over 100K', over(1e5)], ['o500k', 'Over 500K', over(5e5)], ['o1m', 'Over 1M', over(1e6)], ['o5m', 'Over 5M', over(5e6)], ['u500k', 'Under 500K', under(5e5)]] },
+  { id: 'relvol', g: 'desc', label: 'Relative Volume', key: 'relVolume', opts: [['o1', 'Over 1', over(1)], ['o1.5', 'Over 1.5', over(1.5)], ['o2', 'Over 2', over(2)], ['o3', 'Over 3', over(3)], ['o5', 'Over 5', over(5)], ['u1', 'Under 1', under(1)], ['u0.5', 'Under 0.5', under(0.5)]] },
+  { id: 'news', g: 'desc', label: 'News Count', key: 'newsCount', opts: [['o0', 'Any news', over(0)], ['o5', 'Over 5', over(5)], ['o10', 'Over 10', over(10)], ['o20', 'Over 20', over(20)]] },
+  { id: 'pe', g: 'fund', label: 'P/E', key: 'pe', opts: [['profitable', 'Profitable (over 0)', over(0)], ['u10', 'Under 10', btw(0, 10)], ['u15', 'Low (under 15)', btw(0, 15)], ['u20', 'Under 20', btw(0, 20)], ['u30', 'Under 30', btw(0, 30)], ['o30', 'Over 30', over(30)], ['o50', 'High (over 50)', over(50)]] },
+  { id: 'fpe', g: 'fund', label: 'Forward P/E', key: 'fwdPe', opts: [['profitable', 'Profitable (over 0)', over(0)], ['u15', 'Low (under 15)', btw(0, 15)], ['u20', 'Under 20', btw(0, 20)], ['u30', 'Under 30', btw(0, 30)], ['o30', 'Over 30', over(30)], ['o50', 'High (over 50)', over(50)]] },
+  { id: 'peg', g: 'fund', label: 'PEG', key: 'peg', opts: [['u1', 'Low (under 1)', btw(0, 1)], ['u2', 'Under 2', btw(0, 2)], ['u3', 'Under 3', btw(0, 3)], ['o2', 'High (over 2)', over(2)]] },
+  { id: 'ps', g: 'fund', label: 'P/S', key: 'ps', opts: [['u1', 'Low (under 1)', under(1)], ['u2', 'Under 2', under(2)], ['u5', 'Under 5', under(5)], ['o5', 'Over 5', over(5)], ['o10', 'High (over 10)', over(10)]] },
+  { id: 'pb', g: 'fund', label: 'P/B', key: 'pb', opts: [['u1', 'Low (under 1)', under(1)], ['u2', 'Under 2', under(2)], ['u5', 'Under 5', under(5)], ['o5', 'High (over 5)', over(5)]] },
+  { id: 'pfcf', g: 'fund', label: 'Price/Free Cash Flow', key: 'pfcf', opts: [['u15', 'Low (under 15)', btw(0, 15)], ['u30', 'Under 30', btw(0, 30)], ['o30', 'Over 30', over(30)], ['o50', 'High (over 50)', over(50)]] },
+  { id: 'epsy', g: 'fund', label: 'EPS growth this year', key: 'epsThisY', opts: growthOpts },
+  { id: 'epsny', g: 'fund', label: 'EPS growth next year', key: 'epsNextY', opts: growthOpts },
+  { id: 'sales5', g: 'fund', label: 'Sales growth past 5Y', key: 'sales5y', opts: growthOpts.slice(0, 4) },
+  { id: 'rsi', g: 'tech', label: 'RSI (14)', key: 'rsi', opts: [['ob70', 'Overbought (70 and up)', over(69.999)], ['ob60', 'Overbought (60 and up)', over(59.999)], ['neu', 'Neutral (40 to 60)', btw(40, 60)], ['os40', 'Oversold (under 40)', under(40)], ['os30', 'Oversold (under 30)', under(30)]] },
+  { id: 'sma20', g: 'tech', label: '20-Day SMA', key: 'sma20', opts: pctOpts('SMA20', [5, 10]) },
+  { id: 'sma50', g: 'tech', label: '50-Day SMA', key: 'sma50', opts: pctOpts('SMA50', [5, 10, 20]) },
+  { id: 'sma200', g: 'tech', label: '200-Day SMA', key: 'sma200', opts: pctOpts('SMA200', [10, 20, 30]) },
+  { id: 'high52', g: 'tech', label: '52-Week High', key: 'high52', opts: [['nh', 'At a new high', over(-0.05)], ['w5', 'Within 5% of high', over(-5)], ['w10', 'Within 10% of high', over(-10)], ['b20', '20% or more below', under(-19.999)], ['b30', '30% or more below', under(-29.999)]] },
+  { id: 'low52', g: 'tech', label: '52-Week Low', key: 'low52', opts: [['w5', 'Within 5% of low', under(5)], ['w10', 'Within 10% of low', under(10)], ['a30', '30% or more above', over(29.999)], ['a50', '50% or more above', over(49.999)], ['a100', '100% or more above', over(99.999)]] },
+  { id: 'beta', g: 'tech', label: 'Beta', key: 'beta', opts: [['u0.5', 'Under 0.5', under(0.5)], ['u1', 'Under 1', under(1)], ['o1', 'Over 1', over(1)], ['o1.5', 'Over 1.5', over(1.5)], ['o2', 'Over 2', over(2)]] },
+  { id: 'gap', g: 'tech', label: 'Gap', key: 'gap', opts: [['up', 'Up', over(0)], ['u1', 'Up 1% or more', over(0.999)], ['u3', 'Up 3% or more', over(2.999)], ['down', 'Down', under(0)], ['d1', 'Down 1% or more', under(-0.999)], ['d3', 'Down 3% or more', under(-2.999)]] },
+  { id: 'fromopen', g: 'tech', label: 'Change from Open', key: 'fromOpen', opts: [['up', 'Up', over(0)], ['u2', 'Up 2% or more', over(1.999)], ['down', 'Down', under(0)], ['d2', 'Down 2% or more', under(-1.999)]] },
+  { id: 'social', g: 'sent', label: 'Social Sentiment (24h)', key: 'socialSentiment', opts: sentOpts },
+  { id: 'avgsent', g: 'sent', label: 'Avg Sentiment (7d)', key: 'avgSentiment', opts: sentOpts },
+  { id: 'msgs', g: 'sent', label: 'Stocktwits Messages', key: 'messages', opts: [['o50', 'Over 50', over(50)], ['o100', 'Over 100', over(100)], ['o250', 'Over 250', over(250)], ['o500', 'Over 500', over(500)], ['o1000', 'Over 1,000', over(1000)]] }
+];
+const FGROUPS = [['desc', 'Descriptive'], ['fund', 'Fundamental'], ['tech', 'Technical'], ['sent', 'Sentiment'], ['all', 'All']];
+function loadFilters(){
+  try {
+    const o = JSON.parse(store.get('ff-filters', '{}')) || {};
+    return Object.fromEntries(FDEFS.filter(d => typeof o[d.id] === 'string' && o[d.id]).map(d => [d.id, o[d.id]]));
+  } catch (e) { return {}; }
+}
+const saveFilters = () => store.set('ff-filters', JSON.stringify(state.filters));
+function dynOpts(d){                                             // sector and industry come from the data; industry follows the sector
+  const rows = d.id === 'industry' && state.filters.sector ? state.rows.filter(r => r.sector === state.filters.sector) : state.rows;
+  const vals = [...new Set((rows.length ? rows.map(r => r[d.key]) : d.id === 'sector' ? SECTORS : []).filter(Boolean))].sort();
+  const cur = state.filters[d.id];
+  if (cur && !vals.includes(cur)) vals.unshift(cur);
+  return vals.map(v => [v, v]);
+}
+function filterTest(d, val){
+  if (d.dyn) return r => r[d.key] === val;
+  const o = d.opts.find(x => x[0] === val);
+  return o ? r => o[2](r[d.key]) : null;
+}
+function filterLabel(d, val){ if (d.dyn) return val; const o = d.opts.find(x => x[0] === val); return o ? o[1] : val; }
 
 /* =====================================================================
    STATE
    ===================================================================== */
 const savedTab = store.get('ff-tab', 'overview');
 const TAB_IDS = ['overview', 'valuation', 'technical', 'sentiment', 'charts'];   // the four tables, then Charts
-const PAGES = ['Screener', 'News', 'Social', 'Charts', 'Settings'];
+const PAGES = ['Screener', 'Portfolio', 'News', 'Social', 'Charts', 'Settings'];
 const savedInt = +store.get('ff-interval', 60);
 const state = {
   rows: [], flash: new Map(), articles: 0, updatedAt: null, loading: true, error: null,
   tab: TAB_IDS.includes(savedTab) ? savedTab : 'overview',
   lastTable: TABS[savedTab] ? savedTab : 'overview',          // the table the Screener nav item returns to
   signal: 'none', sortKey: 'ticker', sortDir: 'asc', query: '',
-  filters: { sector: '', cap: '', chg: '', pmin: '', pmax: '' },
+  filters: loadFilters(),
+  fgroup: ['desc', 'fund', 'tech', 'sent', 'all'].includes(store.get('ff-fgroup', 'desc')) ? store.get('ff-fgroup', 'desc') : 'desc',
+  fopen: store.get('ff-fopen', matchMedia('(max-width:860px)').matches ? '0' : '1') !== '0',   // closed by default on a phone
+  rowsPer: [20, 50, 100].includes(+store.get('ff-rows', 20)) ? +store.get('ff-rows', 20) : 20,
   preset: null, beforePreset: null,
   offset: 0,                                                  // rank of the first row in view, shared by every tab
   interval: [10,30,60,120,300,600,1800].includes(savedInt) ? savedInt : 60, auto: false,
@@ -1282,27 +1720,28 @@ const el = {
   ftoggle: $('#ftoggle'), fpanel: $('#fpanel'), fbadge: $('#fbadge'), tabs: $('#tabs'), wrap: $('#tablewrap'), tbl: $('#tbl'),
   empty: $('#empty'), pager: $('#pager'), count: $('#count'), updated: $('#updated'),
   grid: $('#grid'), gtools: $('#gtools'), gnote: $('#g-note'),
-  scrim: $('#scrim'), drawer: $('#drawer'), dbody: $('#dr-body'), side: $('#side'), toast: $('#toast')
+  drawer: $('#drawer'), dbody: $('#dr-body'), toast: $('#toast'),
+  fgrid: $('#fgrid'), fgroups: $('#fgroups'), fclear: $('#f-clear'), rfilters: $('#rfilters'), ptop: $('#pager-top'), rows: $('#rows'), rowsL: $('#rows-l'),
+  jump: $('#jump'), jumpQ: $('#jump-q')
 };
 const pel = { list: $('#p-list'), info: $('#p-info'), form: $('#p-form'), name: $('#p-name'), url: $('#p-url'), err: $('#p-err') };
 
 /* ---------- view pipeline: filter, then sort ---------- */
-const CAP = { mega: [200e9, Infinity], large: [10e9, 200e9], mid: [2e9, 10e9], small: [0, 2e9] };
 // The rows after the current preset, filters, search and sort; every view uses this order.
 function view(){
-  const q = state.query.trim().toLowerCase(), f = state.filters;
-  const pmin = f.pmin === '' ? null : +f.pmin, pmax = f.pmax === '' ? null : +f.pmax;
+  const raw = state.query.trim().toLowerCase();
+  // several tickers separated by commas or spaces, like Finviz's Tickers box; one word also matches company names
+  const terms = raw.split(/[\s,]+/).filter(Boolean), many = terms.length > 1;
   const preset = activePreset();
+  const tests = FDEFS.filter(d => state.filters[d.id]).map(d => filterTest(d, state.filters[d.id])).filter(Boolean);
   const rows = state.rows.filter(r => {
     if (preset && !preset.match(r)) return false;
-    if (q && !r.ticker.toLowerCase().includes(q) && !r.company.toLowerCase().includes(q)) return false;
-    if (state.signal !== 'none' && !r.signals.includes(state.signal)) return false;
-    if (f.sector && r.sector !== f.sector) return false;
-    if (f.cap){ const [a, b] = CAP[f.cap]; if (!(r.marketCap >= a && r.marketCap < b)) return false; }
-    if (f.chg === 'up' && !(r.change > 0)) return false;
-    if (f.chg === 'down' && !(r.change < 0)) return false;
-    if (pmin != null && r.price < pmin) return false;
-    if (pmax != null && r.price > pmax) return false;
+    if (terms.length){
+      const tk = r.ticker.toLowerCase();
+      if (many ? !terms.includes(tk) : !tk.includes(terms[0]) && !r.company.toLowerCase().includes(terms[0])) return false;
+    }
+    if (state.signal === 'portfolio' ? !pfHas(r.ticker) : state.signal !== 'none' && !r.signals.includes(state.signal)) return false;
+    for (const t of tests) if (!t(r)) return false;
     return true;
   });
   const k = state.sortKey, dir = state.sortDir === 'asc' ? 1 : -1;
@@ -1312,7 +1751,7 @@ function view(){
     return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * dir;
   });
 }
-const activeFilters = () => Object.values(state.filters).filter(v => v !== '').length;
+const activeFilters = () => FDEFS.filter(d => state.filters[d.id]).length;
 
 /* =====================================================================
    PRESETS
@@ -1502,12 +1941,10 @@ function buildPresets(){ presets = [...BUILT_IN, ...customPresets].map(compilePr
 const activePreset = () => state.preset ? presets.find(p => p.id === state.preset) || null : null;
 
 function renderPresets(){
-  const act = activePreset(), focused = pel.list.contains(document.activeElement) ? document.activeElement.dataset.preset : null;
-  pel.list.innerHTML = presets.map(p =>
-    `<button type="button" class="pchip" data-preset="${esc(p.id)}" aria-pressed="${!!act && act.id === p.id}" title="${esc(p.desc || p.rules.map(r => r.label).join(', '))}">${esc(p.name)} <span class="pc"></span></button>`).join('')
-    + `<button type="button" class="pchip add" id="p-add" data-preset="+" aria-expanded="${!pel.form.hidden}" aria-controls="p-form">Add from a Finviz link</button>`;
-  if (focused){ const b = $$('.pchip', pel.list).find(x => x.dataset.preset === focused); if (b) b.focus(); }
+  const act = activePreset();
   updatePresetCounts();
+  pel.list.value = act ? act.id : '';
+  pel.list.closest('.sel').classList.toggle('on', !!act);
   pel.info.hidden = !act;
   if (!act) return;
   const rules = act.rules.map(r => r.test
@@ -1521,10 +1958,14 @@ function renderPresets(){
 }
 /* the number on each chip is how many tickers in the current snapshot match that preset */
 function updatePresetCounts(){
-  $$('.pchip', pel.list).forEach(b => {
-    const p = presets.find(x => x.id === b.dataset.preset), c = $('.pc', b); if (!p || !c) return;
-    c.textContent = state.rows.length ? state.rows.filter(p.match).length : '';
-  });
+  const act = activePreset(), n = p => state.rows.length ? ` (${state.rows.filter(p.match).length})` : '';
+  const opt = p => `<option value="${esc(p.id)}" title="${esc(p.desc || p.rules.map(r => r.label).join(', '))}">${esc(p.name)}${n(p)}</option>`;
+  const mine = presets.filter(p => p.custom);
+  const html = '<option value="">None (all stocks)</option>'
+    + `<optgroup label="FlashFeed presets">${presets.filter(p => !p.custom).map(opt).join('')}</optgroup>`
+    + (mine.length ? `<optgroup label="My presets">${mine.map(opt).join('')}</optgroup>` : '');
+  if (pel.list._h !== html){ pel.list._h = html; pel.list.innerHTML = html; }
+  pel.list.value = act ? act.id : '';
 }
 
 // Switch to a preset: set its filters and order, then redraw.
@@ -1534,7 +1975,7 @@ function applyPreset(id, quiet){
   if (p){
     // a preset replaces any manual narrowing; Signal, search and Filters then narrow it further
     state.signal = 'none'; state.query = ''; el.q.value = '';
-    state.filters = { sector: '', cap: '', chg: '', pmin: '', pmax: '' }; syncFilterInputs();
+    state.filters = {}; saveFilters(); syncFilterInputs();
     if (p.sort){ state.sortKey = p.sort.key; state.sortDir = p.sort.dir; }
     if (p.tab && !quiet) setTab(p.tab, true);
   }
@@ -1554,11 +1995,8 @@ function toggleForm(open){
   const add = $('#p-add'); if (add) add.setAttribute('aria-expanded', open);
   if (open) pel.url.focus(); else { pel.form.reset(); if (add && pel.form.contains(document.activeElement)) add.focus(); }
 }
-pel.list.addEventListener('click', e => {
-  const b = e.target.closest('.pchip'); if (!b) return;
-  if (b.id === 'p-add') return toggleForm(pel.form.hidden);
-  applyPreset(b.dataset.preset === state.preset ? null : b.dataset.preset);
-});
+pel.list.addEventListener('change', () => applyPreset(pel.list.value || null));
+$('#p-add').addEventListener('click', () => toggleForm(pel.form.hidden));
 pel.info.addEventListener('click', e => {
   if (e.target.id === 'p-clear') applyPreset(null);
   if (e.target.id === 'p-del'){
@@ -1597,19 +2035,44 @@ function renderControls(){
   el.order.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   el.order.value = state.sortKey;
   const asc = state.sortDir === 'asc';
-  el.dir.innerHTML = `<span style="display:inline-flex;transform:rotate(${asc ? 0 : 180}deg);transition:transform .15s">${ic('up')}</span>`;
+  el.dir.innerHTML = `<span class="dir-ic" style="transform:rotate(${asc ? 0 : 180}deg)">${ic('up')}</span>${asc ? 'Asc' : 'Desc'}`;
   el.dir.setAttribute('aria-label', 'Sort direction: ' + (asc ? 'ascending' : 'descending'));
+  el.signal.closest('.sel').classList.toggle('on', state.signal !== 'none');
   const n = activeFilters();
   el.fbadge.hidden = !n; el.fbadge.textContent = n;
+  renderFilters();
+}
+
+/* ---------- the filter grid: group tabs, then label + menu pairs like Finviz ---------- */
+function renderFilters(){
+  const counts = Object.fromEntries(FGROUPS.map(([g]) => [g, FDEFS.filter(d => (g === 'all' || d.g === g) && state.filters[d.id]).length]));
+  setHTML(el.fgroups, FGROUPS.map(([g, l]) =>
+    `<button type="button" role="tab" class="fg" data-fg="${g}" aria-selected="${state.fgroup === g}">${l}${counts[g] ? `<i>${counts[g]}</i>` : ''}</button>`).join(''));
+  const defs = FDEFS.filter(d => state.fgroup === 'all' || d.g === state.fgroup);
+  const html = defs.map(d => {
+    const v = state.filters[d.id] || '', opts = d.dyn ? dynOpts(d) : d.opts;
+    return `<label class="fcell${v ? ' on' : ''}"><span>${esc(d.label)}</span><span class="sel"><select data-f="${d.id}">`
+      + `<option value="">Any</option>${opts.map(o => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></span></label>`;
+  }).join('');
+  if (el.fgrid._h !== html){
+    const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
+    el.fgrid._h = html; el.fgrid.innerHTML = html;
+    if (f){ const s = el.fgrid.querySelector(`[data-f="${f}"]`); if (s) s.focus(); }
+  }
+  el.fclear.hidden = !activeFilters();
+  el.fpanel.hidden = !state.fopen;
+  el.ftoggle.setAttribute('aria-expanded', state.fopen);
+  // the active filters, as removable chips above the results, so they stay in view when the panel is closed
+  const chipsHtml = FDEFS.filter(d => state.filters[d.id]).map(d =>
+    `<button type="button" class="fchip" data-unf="${d.id}" title="Remove this filter">${esc(d.label)}: <b>${esc(filterLabel(d, state.filters[d.id]))}</b><span aria-hidden="true">×</span></button>`).join('')
+    + (state.signal !== 'none' ? `<button type="button" class="fchip" data-unf="#signal" title="Remove the signal">Signal: <b>${esc(SIGNAL_OPTS.find(s => s[0] === state.signal)[1])}</b><span aria-hidden="true">×</span></button>` : '')
+    + (state.query.trim() ? `<button type="button" class="fchip" data-unf="#q" title="Clear the tickers box">Tickers: <b>${esc(state.query.trim())}</b><span aria-hidden="true">×</span></button>` : '');
+  setHTML(el.rfilters, chipsHtml);
 }
 
 function renderTabs(){
   $('#screener').classList.toggle('grid-mode', state.tab === 'charts');
-  $$('.tab', el.tabs).forEach(t => {
-    const on = t.dataset.tab === state.tab;
-    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-  });
-  el.wrap.setAttribute('aria-labelledby', 'tab-' + state.tab);
+  paintNav();
 }
 
 function renderMeta(){
@@ -1631,8 +2094,7 @@ narrow.addEventListener('change', () => renderTable());
    state.offset is the rank of the first row the viewer was looking at, and each
    tab shows the page that holds that rank, so switching tabs keeps your place
    even though the Charts tab fits fewer tickers on a page than the tables. */
-const TABLE_PAGE = 25;
-const pageSize = () => state.tab === 'charts' ? GRID_SIZES[grid.size].per : TABLE_PAGE;
+const pageSize = () => state.tab === 'charts' ? GRID_SIZES[grid.size].per : state.rowsPer;
 function pageOf(total){
   const size = pageSize(), pages = Math.max(1, Math.ceil(total / size));
   const page = Math.min(Math.floor(Math.max(0, state.offset) / size), pages - 1);
@@ -1660,13 +2122,9 @@ function renderTable(){
     }
   }
 
-  el.count.textContent = state.loading && !state.rows.length ? 'Loading…' : `${fmtN(total, 0)} ${total === 1 ? 'ticker' : 'tickers'}`;
-  const from = total ? start + 1 : 0, to = Math.min(total, start + pg.size);
-  el.pager.innerHTML = total > pg.size
-    ? `<span>#${from}–${to} of ${fmtN(total, 0)}</span><span class="btns"><button class="btn" data-page-go="-1" ${pg.page <= 1 ? 'disabled' : ''}>Previous</button><span>Page ${pg.page} of ${pg.pages}</span><button class="btn" data-page-go="1" ${pg.page >= pg.pages ? 'disabled' : ''}>Next</button></span>`
-    : (total ? `<span>Showing all ${fmtN(total, 0)}</span>` : '');
+  renderPager(total, pg);
 
-  if (charts){ el.tbl.innerHTML = ''; return renderGrid(slice, start); }
+  if (charts){ el.tbl.innerHTML = ''; placeExpansion(); return renderGrid(slice, start); }
   clearGrid();
   const cols = [NO, ...activeCols()];
   const head = '<thead><tr>' + cols.map(c => {
@@ -1684,13 +2142,38 @@ function renderTable(){
   } else {
     body = slice.map((r, i) => {
       const f = state.flash.get(r.ticker);
-      return `<tr data-t="${esc(r.ticker)}">` + cols.map(c => {
+      return `<tr data-t="${esc(r.ticker)}"${pfHas(r.ticker) ? ' class="mine"' : ''}>` + cols.map(c => {
         const cls = [c.left ? 'l' : '', c.cls || '', f && (c.key === 'price' || c.key === 'change') ? 'flash-' + f : ''].filter(Boolean).join(' ');
         return `<td${cls ? ` class="${cls}"` : ''}>${c.cell(r, start + i + 1)}</td>`;
       }).join('') + '</tr>';
     }).join('');
   }
   el.tbl.innerHTML = head + '<tbody>' + body + '</tbody>';
+  placeExpansion();
+}
+
+/* Finviz-style paging: "#1 / 107 Total" and a compact stepper above the results,
+   numbered pages with Go to below them */
+function renderPager(total, pg){
+  const loading = state.loading && !state.rows.length;
+  const from = total ? pg.start + 1 : 0, to = Math.min(total, pg.start + pg.size);
+  el.count.innerHTML = loading ? 'Loading…' : total ? `<b>#${from}${to > from ? '–' + to : ''}</b> / ${fmtN(total, 0)} total` : '0 total';
+  el.rowsL.hidden = state.tab === 'charts';
+  el.rows.value = state.rowsPer;
+  const step = (d, dis, lab) => `<button type="button" class="pstep" data-page-go="${d}" ${dis ? 'disabled' : ''} aria-label="${lab}">${ic(d < 0 ? 'left' : 'right')}</button>`;
+  el.ptop.innerHTML = pg.pages > 1 ? step(-1, pg.page <= 1, 'Previous page') + `<span class="pnum">${pg.page} / ${pg.pages}</span>` + step(1, pg.page >= pg.pages, 'Next page') : '';
+  if (pg.pages <= 1){ el.pager.innerHTML = total ? `<span class="pall">Showing all ${fmtN(total, 0)}</span>` : ''; return; }
+  const want = new Set([1, pg.pages]);
+  for (let i = pg.page - 2; i <= pg.page + 2; i++) if (i >= 1 && i <= pg.pages) want.add(i);
+  const list = [...want].sort((a, b) => a - b);
+  let nums = '', last = 0;
+  for (const n of list){
+    if (n - last > 1) nums += '<span class="pgap">…</span>';
+    nums += `<button type="button" class="pn" data-page-to="${n}"${n === pg.page ? ' aria-current="page"' : ''}>${n}</button>`;
+    last = n;
+  }
+  el.pager.innerHTML = `<span class="pall">#${from}–${to} of ${fmtN(total, 0)}</span><span class="pnums">${step(-1, pg.page <= 1, 'Previous page')}${nums}${step(1, pg.page >= pg.pages, 'Next page')}</span>`
+    + `<label class="pgo">Go to <input type="number" min="1" max="${pg.pages}" value="${pg.page}" inputmode="numeric" data-page-input aria-label="Go to page"></label>`;
 }
 /* "Ordered by Change %, low to high": shown on the Charts tab and the full chart, where there are no column headers to read it from */
 function orderText(){
@@ -1731,6 +2214,7 @@ async function doFetch(){
     fillTickers();
     if (state.view === 'Charts' && !chart.bars.length && !chart.loading) reloadChart();
     if (state.view === 'Social'){ if (social.key !== social.ticker && !social.loading) reloadSocial(); else renderSocial(); }
+    pfAfterFetch();
   }
 }
 // Start or stop the auto-refresh timer for the chosen interval.
@@ -1791,41 +2275,74 @@ function headlines(r){
   });
 }
 
+/* ---------- the row expansion: click a row and its chart, stats and headlines open right under it ---------- */
 let lastFocus = null;
 // Open the detail drawer for one ticker.
 function openDrawer(t, trigger){
   const r = state.rows.find(x => x.ticker === t); if (!r) return;
+  if (state.selected === t) return closeDrawer();
   state.selected = t; lastFocus = trigger || document.activeElement;
   el.dbody.innerHTML = `
-    <div class="dr-head">
-      <div><h2 id="dr-title">${esc(r.ticker)}</h2><div class="dr-co">${esc(r.company)}</div><div class="dr-sub">${esc(r.sector)}, ${esc(r.industry)}</div></div>
-      <button class="icon-btn" id="dr-close" aria-label="Close details">${ic('close')}</button>
+    <div class="x-col x-main">
+      <div class="dr-head">
+        <div><h2 id="dr-title">${esc(r.ticker)}</h2><div class="dr-co">${esc(r.company)}</div><div class="dr-sub">${esc(r.sector)}, ${esc(r.industry)}</div></div>
+        <div class="dr-price" id="dr-price"></div>
+      </div>
+      <div class="x-tools">
+        <div class="range" role="group" aria-label="Chart range">
+          <button type="button" data-range="22" aria-pressed="${state.range === 22}">1M</button><button type="button" data-range="65" aria-pressed="${state.range === 65}">3M</button>
+        </div>
+        <div class="readout" id="dr-readout"></div>
+      </div>
+      <div class="chart" id="dr-chart"></div>
+      <p class="note">${CONFIG.CHART_URL ? 'Daily closes from Finviz' : 'Daily closes, sample data'}</p>
+      <div class="dr-acts">
+        <button class="btn btn-primary" id="dr-open-chart" type="button">Full chart</button>
+        <button class="btn" id="dr-open-social" type="button">Stocktwits density</button>
+        <button class="btn" id="dr-star" type="button" aria-pressed="false"></button>
+        <button class="btn ghosty" id="dr-close" type="button" aria-label="Close ${esc(r.ticker)} details">Close</button>
+      </div>
     </div>
-    <div class="dr-price" id="dr-price"></div>
-    <div class="dr-acts"><button class="btn btn-primary" id="dr-open-chart" type="button">Open live chart</button><button class="btn" id="dr-open-social" type="button">Message density</button></div>
-    <div class="range" role="group" aria-label="Chart range">
-      <button data-range="22" aria-pressed="${state.range === 22}">1M</button><button data-range="65" aria-pressed="${state.range === 65}">3M</button>
+    <div class="x-col">
+      <dl class="stats" id="dr-stats"></dl>
+      <h3>52-week range</h3><div id="dr-52"></div>
+      <h3>Sentiment</h3><div id="dr-sent"></div>
     </div>
-    <div class="readout" id="dr-readout"></div>
-    <div class="chart" id="dr-chart"></div>
-    <p class="note">${CONFIG.CHART_URL ? 'Daily closes from Finviz' : 'Daily closes, sample data'}</p>
-    <dl class="stats" id="dr-stats"></dl>
-    <h3>52-week range</h3><div id="dr-52"></div>
-    <h3>Sentiment</h3><div id="dr-sent"></div>
-    <h3>Recent headlines</h3>
-    <ul class="news" id="dr-news">${CONFIG.NEWS_URL ? '<li><span></span><div><small>Loading headlines</small></div></li>'
-      : headlines(r).map(h => `<li><i class="dot ${h.s > 0.2 ? 'up' : h.s < -0.2 ? 'down' : ''}"></i><div><p>${esc(h.text)}</p><small>${h.age}, sentiment ${fmtS(h.s)}</small></div></li>`).join('')}</ul>`;
+    <div class="x-col">
+      <h3 class="first">Recent headlines</h3>
+      <ul class="news" id="dr-news">${CONFIG.NEWS_URL ? '<li><span></span><div><small>Loading headlines</small></div></li>'
+        : headlines(r).map(h => `<li><i class="dot ${h.s > 0.2 ? 'up' : h.s < -0.2 ? 'down' : ''}"></i><div><p>${esc(h.text)}</p><small>${h.age}, sentiment ${fmtS(h.s)}</small></div></li>`).join('')}</ul>
+    </div>`;
+  placeExpansion();
+  el.dbody.classList.add('fresh'); setTimeout(() => el.dbody.classList.remove('fresh'), 250);
   if (CONFIG.NEWS_URL) loadNews(r.ticker);
-  paintDrawer();
-  el.drawer.classList.add('on'); el.drawer.setAttribute('aria-hidden', 'false'); el.scrim.classList.add('on');
-  $('#dr-close').focus();
+  paintDrawer(); paintDrawerStar(); paintStrip();
+  const tr = el.tbl.querySelector('tr.xrow');
+  if (tr){
+    const b = tr.getBoundingClientRect();
+    if (b.bottom > innerHeight) tr.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
 }
 function closeDrawer(){
   if (!state.selected) return;
   state.selected = null;
-  el.drawer.classList.remove('on'); el.drawer.setAttribute('aria-hidden', 'true');
-  if (!el.side.classList.contains('open')) el.scrim.classList.remove('on');
+  placeExpansion();
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  else { const b = el.tbl.querySelector('.tk'); if (b) b.focus(); }
+}
+/* the expansion lives in one node that is moved under the selected row after every render,
+   so a refresh keeps it open; parked out of sight when that row is on another page */
+function placeExpansion(){
+  el.tbl.querySelectorAll('tr.xrow').forEach(x => x.remove());
+  el.tbl.querySelectorAll('tr.open').forEach(x => { x.classList.remove('open'); const b = x.querySelector('.tk'); if (b) b.setAttribute('aria-expanded', 'false'); });
+  const tr = state.selected && state.tab !== 'charts' ? el.tbl.querySelector(`tr[data-t="${CSS.escape(state.selected)}"]`) : null;
+  if (!tr){ if (el.dbody.parentNode !== el.drawer) el.drawer.appendChild(el.dbody); return; }
+  tr.classList.add('open');
+  const b = tr.querySelector('.tk'); if (b) b.setAttribute('aria-expanded', 'true');
+  const x = document.createElement('tr'); x.className = 'xrow';
+  const td = document.createElement('td'); td.colSpan = tr.children.length; td.className = 'xcell';
+  td.appendChild(el.dbody); x.appendChild(td); tr.after(x);
+  el.wrap.style.setProperty('--wrapw', el.wrap.clientWidth + 'px');
 }
 function paintDrawer(){
   const r = state.rows.find(x => x.ticker === state.selected); if (!r) return;
@@ -1956,7 +2473,7 @@ const chart = {
   show: { sent: !savedShow || savedShow.sent !== false, watch: !savedShow || savedShow.watch !== false },
   win: WINS.includes(savedWin) ? savedWin : 10,
   ma: savedMa || MA_MINE.slice(),
-  bars: [], soc: [], demo: null, key: '', rev: 0, socialNote: null,
+  bars: [], soc: [], demo: null, key: '', rev: 0, socialNote: null, socialFrom: null,
   barW: 9, offset: 0, hover: null,
   updatedAt: null, loading: false, error: null, seq: 0
 };
@@ -2089,12 +2606,13 @@ function rollSentiment(src, w){
   // A bar older than the server's Stocktwits history is null, not zero, so a
   // window counts only once every bar in it has been read; otherwise the line
   // would open on a handful of messages and swing to 0 or 100.
-  const mixed = src.some(s => s.bull == null && s.bear == null && s.sentiment == null && s.messages == null);
+  // ff1130b: a window with fewer read bars than w still counts, so the line
+  // runs over every bar the server has Stocktwits history for.
   let b = 0, t = 0, h = 0;
   for (let i = 0; i < n; i++){
     b += B[i]; t += T[i]; h += H[i];
     if (i >= w){ b -= B[i - w]; t -= T[i - w]; h -= H[i - w]; }
-    if (i >= w - 1 && t > 1e-9 && (!mixed || h === w)) out[i] = clamp(100 * b / t, 0, 100);
+    if (h > 0 && t > 1e-9) out[i] = clamp(100 * b / t, 0, 100);
   }
   return out;
 }
@@ -2105,8 +2623,12 @@ function rollWatchers(src, w){
     const v = src[i].watchers;
     if (v != null){ lvl[i] = v; at[i] = i; } else if (i){ lvl[i] = lvl[i - 1]; at[i] = at[i - 1]; }
   }
-  for (let i = w; i < n; i++){
-    if (lvl[i] != null && lvl[i - w] != null && at[i] > i - w) out[i] = lvl[i] - lvl[i - w];   // a reading inside the window
+  // ff1130b: until w bars of readings exist, measure from the first reading
+  const first = lvl.findIndex(v => v != null);
+  for (let i = 0; first >= 0 && i < n; i++){
+    if (i <= first) continue;
+    const j = Math.max(i - w, first);
+    if (lvl[i] != null && lvl[j] != null && at[i] > j) out[i] = lvl[i] - lvl[j];   // a reading inside the window
   }
   return { delta: out, level: lvl };
 }
@@ -2156,7 +2678,7 @@ function normalizeChart(d){
     .filter(b => Number.isFinite(b.t) && Number.isFinite(b.c)).sort((a, b) => a.t - b.t);
   const byT = new Map((d.social || []).map(s => [T(s.t), s]));
   const soc = bars.map(b => { const s = byT.get(b.t) || {}; return { t: b.t, bull: num(s.bull), bear: num(s.bear), sentiment: num(s.sentiment), messages: num(s.messages), watchers: num(s.watchers) }; });
-  return { bars, soc, demo: null, note: d.socialNote || null };
+  return { bars, soc, demo: null, note: d.socialNote || null, from: d.socialFrom || null };
 }
 // Fetch bars and StockTwits lines for the chart page from /api/chart.
 async function fetchChart(){
@@ -2181,9 +2703,13 @@ async function reloadChart(silent){
       const lastT = chart.bars[chart.bars.length - 1].t;
       chart.offset += res.bars.filter(b => b.t > lastT).length;
     }
-    Object.assign(chart, { bars: res.bars, soc: res.soc, demo: res.demo, key, error: null, updatedAt: new Date(), socialNote: res.note || null });
+    Object.assign(chart, { bars: res.bars, soc: res.soc, demo: res.demo, key, error: null, updatedAt: new Date(), socialNote: res.note || null, socialFrom: res.from || null });
   } catch (e) {
-    if (seq === chart.seq) chart.error = e.message || 'Request failed';
+    if (seq === chart.seq){
+      chart.error = e.message || 'Request failed';
+      // A new ticker or timeframe failed: don't keep drawing the old one's bars under the new label.
+      if (chart.key !== key) Object.assign(chart, { bars: [], soc: [], demo: null, key, socialNote: null, socialFrom: null });
+    }
   } finally {
     if (seq === chart.seq){ chart.loading = false; renderChart(); }
   }
@@ -2297,19 +2823,26 @@ function drawChart(){
   cel.latest.hidden = chart.offset === 0;
 
   const roll = rolled();                                         // the Stocktwits lines, scaled and drawn from rolling values
-  let lo = Infinity, hi = -Infinity, vmax = 1, wlo = Infinity, whi = -Infinity;
+  let lo = Infinity, hi = -Infinity, vmax = 1, wlo = Infinity, whi = -Infinity, slo = Infinity, shi = -Infinity;
   for (let i = start; i < end; i++){
-    const b = bars[i], w = roll.watchers[i];
+    const b = bars[i], w = roll.watchers[i], s = roll.sentiment[i];
     if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; if (b.v > vmax) vmax = b.v;
     if (w != null){ if (w < wlo) wlo = w; if (w > whi) whi = w; }
+    if (s != null){ if (s < slo) slo = s; if (s > shi) shi = s; }
   }
   const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1; lo -= pad; hi += pad;
-  if (wlo > whi){ wlo = 0; whi = 1; }                            // no watcher data in view
+  // ff1130b: each Stocktwits line is scaled to its own values in view, as the price is,
+  // so it rises and falls across the candles instead of sitting in a flat band
+  const hasW = wlo <= whi, hasS = slo <= shi;
+  if (!hasW){ wlo = 0; whi = 1; }                                // no watcher data in view
   if (whi - wlo < 10){ const mid = (whi + wlo) / 2; wlo = mid - 5; whi = mid + 5; }
   else { const wp = (whi - wlo) * 0.1; wlo -= wp; whi += wp; }
-  const wneg = wlo < 0 && whi > 0;                               // the window lost watchers somewhere in view
+  if (!hasS){ slo = 0; shi = 100; }
+  if (shi - slo < 10){ const mid = clamp((shi + slo) / 2, 5, 95); slo = mid - 5; shi = mid + 5; }
+  else { const sp = (shi - slo) * 0.1; slo = Math.max(0, slo - sp); shi = Math.min(100, shi + sp); }
+  const wneg = hasW && wlo < 0 && whi > 0;                       // the window lost watchers somewhere in view
   const fit = f => mTop + 8 + (mainH - 16) * (1 - f);
-  const PY = v => fit((v - lo) / (hi - lo)), SY = v => fit(v / 100);
+  const PY = v => fit((v - lo) / (hi - lo)), SY = v => fit((v - slo) / (shi - slo));
   const WY = v => fit((v - wlo) / (whi - wlo));
   const VY = v => vBot - (volH - 4) * (v / vmax);
   geo = { L, R, plotW, mTop, mBot, mainH, vTop, vBot, start, end, bw, X, lo, hi };
@@ -2333,11 +2866,14 @@ function drawChart(){
   }
   cx.strokeStyle = p.line; seg(L, Math.round(mBot + gap / 2) + 0.5, L + plotW, Math.round(mBot + gap / 2) + 0.5);
   // sentiment axis
-  if (chart.show.sent){
+  if (chart.show.sent && hasS){
     cx.textAlign = 'right'; cx.fillStyle = p.sent;
-    [0, 25, 50, 75, 100].forEach(v => cx.fillText(v, L - 6, SY(v)));
-    cx.save(); cx.globalAlpha = 0.45; cx.strokeStyle = p.sent; cx.setLineDash([2, 4]);
-    seg(L, Math.round(SY(50)) + 0.5, L + plotW, Math.round(SY(50)) + 0.5); cx.restore();
+    const ss = niceStep((shi - slo) / 4);
+    for (let v = Math.ceil(slo / ss) * ss; v <= shi + 1e-9; v += ss) cx.fillText(String(Math.round(v)), L - 6, SY(v));
+    if (slo < 50 && shi > 50){                                   // neutral, only when it is in view
+      cx.save(); cx.globalAlpha = 0.45; cx.strokeStyle = p.sent; cx.setLineDash([2, 4]);
+      seg(L, Math.round(SY(50)) + 0.5, L + plotW, Math.round(SY(50)) + 0.5); cx.restore();
+    }
   }
 
   cx.save(); cx.beginPath(); cx.rect(L, mTop, plotW, vBot - mTop); cx.clip();
@@ -2419,7 +2955,7 @@ function drawChart(){
       const y = Math.round(hv.y) + 0.5; seg(L, y, L + plotW, y); cx.restore();
       const f = 1 - (hv.y - mTop - 8) / (mainH - 16);
       tag(L + plotW + 2, y, R - 4, fmtN(lo + f * (hi - lo)), p.text, p.bg);
-      if (chart.show.sent) tag(1, y, L - 3, String(Math.round(clamp(f * 100, 0, 100))), p.text, p.bg);
+      if (chart.show.sent && hasS) tag(1, y, L - 3, String(Math.round(clamp(slo + f * (shi - slo), 0, 100))), p.text, p.bg);
     } else cx.restore();
     const tt = tinfo(bars[hv.i].t), label = isDay(chart.tf) ? tt.day : `${tt.day} ${tt.hm}`;
     const tw = cx.measureText(label).width + 14;
@@ -2431,9 +2967,30 @@ function drawChart(){
 const sentWord = v => v >= 70 ? 'Extremely bullish' : v >= 55 ? 'Bullish' : v > 45 ? 'Neutral' : v > 30 ? 'Bearish' : 'Extremely bearish';
 const winLabel = () => `${chart.win === 1 ? '1 bar' : chart.win + ' bars'}, ${spanLabel(chart.win, tfOf(chart.tf))}`;
 const fmtSigned = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtN(Math.abs(v), 0);
+/* How far back the Stocktwits lines reach, and why one is missing. The server
+   pages Stocktwits back toward the chart's first bar a little more on each
+   refresh (socialFrom says where its history starts); watchers have no history
+   at Stocktwits, so that line starts at the server's first reading. */
+function coverNote(){
+  const out = [], soc = chart.soc, N = soc.length;
+  if (chart.socialNote) out.push(chart.socialNote);
+  if (!N || chart.demo) return out;
+  const R = rolled(), from = chart.socialFrom;
+  const hasS = R.sentiment.some(v => v != null), hasW = R.watchers.some(v => v != null);
+  const read = soc.findIndex(s => s.messages != null || s.bull != null || s.bear != null || s.sentiment != null);
+  if (from === 'all') out.push('all Stocktwits messages loaded');
+  else if (read > 0) out.push(`Stocktwits messages from ${tinfo(chart.bars[read].t).full}, more load each refresh`);
+  else if (read < 0) out.push('no Stocktwits messages loaded yet');
+  if (chart.show.sent && !hasS && read >= 0) out.push('no Bullish or Bearish tagged messages in that time');
+  if (chart.show.watch && !hasW){
+    const fw = soc.findIndex(s => s.watchers != null);
+    out.push(fw < 0 ? 'no watcher readings yet' : `watchers line starts after a second reading (first ${tinfo(chart.bars[fw].t).full}); Stocktwits keeps no watcher history`);
+  }
+  return out;
+}
 function paintLegend(){
   const N = chart.bars.length;
-  cel.note.textContent = `Rolling window: ${winLabel()}` + (chart.socialNote ? ` · ${chart.socialNote}` : '');
+  cel.note.textContent = [`Rolling window: ${winLabel()}`, ...coverNote()].join(' · ');
   if (!N){ $('#lg-price').innerHTML = ''; $('#lg-sma').innerHTML = ''; ['#lg-sent', '#lg-watch'].forEach(s => { $(s).textContent = '–'; }); $('#lg-sent-w').textContent = ''; $('#lg-watch-d').textContent = ''; return; }
   const i = chart.hover ? clamp(chart.hover.i, 0, N - 1) : N - 1;
   const b = chart.bars[i], pb = chart.bars[i - 1], ch = pb ? (b.c / pb.c - 1) * 100 : null;
@@ -2467,8 +3024,8 @@ function paintStatus(){
 }
 // Refresh the chart page: header, legend, status, snapshot table and canvas.
 function renderChart(){
-  const N = chart.bars.length, tf = tfOf(chart.tf), row = state.rows.find(r => r.ticker === chart.ticker);
-  cel.title.textContent = chart.ticker;
+  const N = chart.bars.length, tf = tfOf(chart.tf), row = rowOf(chart.ticker);
+  cel.title.textContent = chart.ticker; paintChartStar(); paintStrip();
   cel.co.textContent = row ? row.company : (CONFIG.CHART_URL ? '' : 'Not in the screener, sample prices');
   const last = N ? chart.bars[N - 1] : null, dc = dayChange();
   cel.quote.innerHTML = last ? `<span class="big">${fmtN(last.c)}</span>${dc == null ? '' : `<span class="chg ${sc(dc)}">${fmtP(dc)}</span>`}` : '';
@@ -2494,7 +3051,7 @@ function renderChart(){
         : 'Price bars from Finviz, served by your FlashFeed server. The Stocktwits lines fill in once that source is turned on. ')
       : 'Sample data on a simulated live feed. Set <code>CONFIG.CHART_URL</code> to your Backend API to draw real Finviz bars and Stocktwits lines. ')
     + `Both lines are measured over a trailing window of ${winLabel()}. Sentiment is the bullish share, 0 to 100, of every message tagged Bullish or Bearish in that window, so busy bars count for more than quiet ones. `
-    + `Watchers is the net change in the Stocktwits watchlist count across the window, on its own scale. A line starts once a full window of bars is behind it. `
+    + `Watchers is the net change in the Stocktwits watchlist count across the window, on its own scale. Each line is scaled to its own values in view, so it moves with the candles; where the server has less Stocktwits history than the window, a line uses the bars it has. `
     + (CONFIG.CHART_URL && SOURCES.stocktwits ? 'Stocktwits gives only the current watcher count, so the server records it each time it asks and the watchers line grows from the first time it saw this ticker; message counts reach back as far as the server has read (about a day on first open). ' : '')
     + (chart.ma.length ? `SMA ${chart.ma.join(', ')} are simple moving averages of the close over that many ${tf.label} bars. ` : '')
     + 'Scroll to zoom, drag to pan, double-click to reset. '
@@ -2518,6 +3075,8 @@ function showPage(pg){
   if (pg === 'Social') showSocialView();
   if (pg === 'News') enterNews();
   if (pg === 'Settings') enterSettings();
+  if (pg === 'Portfolio') enterPortfolio();
+  paintStrip();
   armChart(); armSocial(); armNews(); armPosts();
 }
 function showSocialView(){
@@ -2529,20 +3088,34 @@ function showSocialView(){
   } else enterPosts();
 }
 /* the sidebar marks Charts while the Charts tab or the full chart is open, Screener for the tables */
+/* one row of tabs for everything: the screener's five views, then the pages that used to sit in a sidebar */
+const curTab = () => state.view === 'Screener' ? state.tab
+  : { Charts: 'quote', News: 'news', Settings: 'settings', Portfolio: 'portfolio', Social: social.sview === 'density' ? 'density' : 'posts' }[state.view];
 function paintNav(){
-  const key = state.view === 'Screener' && state.tab === 'charts' ? 'Charts' : state.view;
-  $$('.nav-item').forEach(b => b.dataset.page === key ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const cur = curTab();
+  $$('.vtab', el.tabs).forEach(t => { const on = t.dataset.tab === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  document.body.dataset.view = cur;
+  if (state.view === 'Screener') el.wrap.setAttribute('aria-label', 'Screener results, ' + cur);
+}
+function goTab(id){
+  if (TAB_IDS.includes(id)){ if (state.view !== 'Screener') showPage('Screener'); setTab(id); return; }
+  if (id === 'posts' || id === 'density'){ social.sview = id; store.set('ff-sview', id); return showPage('Social'); }
+  showPage({ quote: 'Charts', news: 'News', settings: 'Settings', portfolio: 'Portfolio' }[id]);
 }
 function openChart(t, fromGrid){
   if (t){ chart.ticker = t; store.set('ff-ctk', t); }
   if (fromGrid && chart.tf !== grid.tf){ chart.tf = grid.tf; store.set('ff-ctf', chart.tf); chart.barW = 9; fillWin(); }   // open on the timeframe the card showed
-  showPage('Charts'); cel.title.focus();
+  showPage('Charts'); cel.title.focus({ preventScroll: true });
 }
-let tickersFilled = false;
-function fillTickers(){
-  if (tickersFilled || !state.rows.length) return;
-  tickersFilled = true;
-  cel.tks.innerHTML = state.rows.slice().sort((a, b) => a.ticker.localeCompare(b.ticker)).map(r => `<option value="${esc(r.ticker)}">${esc(r.company)}</option>`).join('');
+let tickersFilled = '';
+function fillTickers(){                                            // portfolio tickers first, then the screener's
+  const mine = pf.holdings.map(h => h.ticker);
+  const key = state.rows.length + ':' + mine.join(',');
+  if (tickersFilled === key || (!state.rows.length && !mine.length)) return;
+  tickersFilled = key;
+  const co = t => { const r = rowOf(t); return r && r.company ? r.company : ''; };
+  cel.tks.innerHTML = mine.map(t => `<option value="${esc(t)}">★ ${esc(co(t))}</option>`).join('')
+    + state.rows.filter(r => !mine.includes(r.ticker)).sort((a, b) => a.ticker.localeCompare(b.ticker)).map(r => `<option value="${esc(r.ticker)}">${esc(r.company)}</option>`).join('');
 }
 
 /* ---------- SMA picker ---------- */
@@ -2706,7 +3279,7 @@ function makeCard(t){
   return { t, el: a, hit: $('.g-hit', a), no: $('.g-no', a), co: $('.g-co', a), q: $('.g-q', a), cv: $('canvas', a), msg: $('.g-msg', a), drawn: null };
 }
 function paintCardHead(c, r, n){
-  c.no.textContent = n;
+  c.no.textContent = n; c.el.classList.toggle('mine', pfHas(r.ticker));
   if (c.co.textContent !== r.company){ c.co.textContent = r.company; c.co.title = r.company; }
   const f = state.flash.get(r.ticker);
   setHTML(c.q, `<b${f ? ` class="flash-${f}"` : ''}>${fmtN(r.price)}</b><span class="${sc(r.change)}">${fmtP(r.change)}</span>`);
@@ -3299,7 +3872,7 @@ function renderSocial(){
 function openSocial(t){
   if (t){ social.ticker = t; store.set('ff-stk', t); }
   social.sview = 'density'; store.set('ff-sview', 'density');
-  showPage('Social'); sdom.title.focus();
+  showPage('Social'); sdom.title.focus({ preventScroll: true });
 }
 
 /* ---------- social interactions ---------- */
@@ -3761,14 +4334,678 @@ setdom.form.addEventListener('submit', async e => {
 if (CONFIG.SETTINGS_URL) loadSettings();
 
 /* =====================================================================
+   PORTFOLIO
+   The stocks you watch: starred anywhere (screener rows, the drawer, the
+   full chart), always one click away in the strip under the top bar, and
+   listed with prices, P/L and alert levels on the Portfolio page.
+
+   GET CONFIG.PORTFOLIO_URL?since=N ->
+     { holdings: [{ ticker, shares, cost, above, below, muted, note, added }],
+       rules: { enabled, dayMove, fastMove, fastWindow, relVolume, newHighLow },
+       quotes: [screener-shaped rows for those tickers], missing: [tickers Finviz didn't know], error,
+       alerts: { events: [{ id, t, at, ticker, kind, dir, title, body, price, change }], lastId },
+       push: { ntfy, webhook, last }, watcher: { poll, marketOpen, checking, lastCheck, lastError } }
+   POST it { holdings, rules } to save. The server checks prices and sends
+   alerts on its own schedule, page open or not; the page asks for new ones
+   every PF_POLL seconds and pops them up. Without a server (sample data)
+   the list lives in this browser and the same rules run on the sample prices.
+   ===================================================================== */
+const PF_POLL = 30;
+const PF_RULES = { enabled: true, dayMove: 5, fastMove: 2, fastWindow: 15, relVolume: 3, newHighLow: true };
+const PF_RANGES = { dayMove: [0.5, 50], fastMove: [0.25, 25], relVolume: [1.2, 50] };
+const LOCAL_PF = !CONFIG.PORTFOLIO_URL;
+const TICKER_OK = /^[A-Z0-9.\-]{1,10}$/;
+const pf = {
+  holdings: [], rules: { ...PF_RULES }, quotes: new Map(), missing: [], error: null, loading: false, loaded: false, updatedAt: null,
+  events: [], lastId: 0, primed: false, seen: +store.get('ff-pf-seen', 0) || 0, visitSeen: 0, push: null, watcher: null,
+  sound: store.get('ff-pf-sound', '0') === '1', sort: (() => { try { const s = JSON.parse(store.get('ff-pf-sort', '')); if (s && s.key) return s; } catch (e) {} return { key: 'added', dir: 'asc' }; })(),
+  editing: null, seq: 0, saveSeq: 0, rulesDirty: false
+};
+const pfdom = {
+  strip: $('#pstrip'), bell: $('#bell'), bellN: $('#bell-n'), navN: $('#nav-pf-n'),
+  title: $('#pf-title'), sub: $('#pf-sub'), pulse: $('#pf-pulse'), status: $('#pf-status'),
+  add: $('#pf-add'), tk: $('#pf-tk'), sh: $('#pf-sh'), cost: $('#pf-cost'), err: $('#pf-err'),
+  tiles: $('#pf-tiles'), wrap: $('#pf-wrap'), tbl: $('#pf-tbl'), empty: $('#pf-empty'),
+  alerts: $('#pf-alerts'), alHint: $('#pf-al-hint'), seenBtn: $('#pf-seen'), clearBtn: $('#pf-clear'),
+  rules: $('#pf-rules'), rOn: $('#pr-on'), rDay: $('#pr-day'), rVol: $('#pr-vol'), rFast: $('#pr-fast'), rWin: $('#pr-win'), rHl: $('#pr-hl'),
+  rExplain: $('#pr-explain'), rMsg: $('#pr-msg'), notify: $('#pf-notify'), foot: $('#pf-foot')
+};
+const pfHas = t => pf.holdings.some(h => h.ticker === t);
+const pfHolding = t => pf.holdings.find(h => h.ticker === t) || null;
+const pfQuote = t => pf.quotes.get(t) || state.rows.find(r => r.ticker === t) || null;
+const pfOpen = t => openChart(t);                 // the Quote page works for any ticker, in the screener or not
+const rowOf = t => state.rows.find(r => r.ticker === t) || pf.quotes.get(t) || null;
+const money = v => v == null || Number.isNaN(v) ? '–' : (v < 0 ? '-$' : '$') + fmtN(Math.abs(v));
+const smoney = v => v == null || Number.isNaN(v) ? '–' : `<span class="${sc(v)}">${v > 0.004 ? '+' : v < -0.004 ? '-' : ''}$${fmtN(Math.abs(v))}</span>`;
+const sumOf = list => { const v = list.filter(has); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+const isToday = t => new Date(t * 1000).toDateString() === new Date().toDateString();
+const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+const starBtn = t => `<button class="star" type="button" data-star="${esc(t)}" aria-pressed="${pfHas(t)}" aria-label="${pfHas(t) ? 'Remove ' + esc(t) + ' from' : 'Add ' + esc(t) + ' to'} your portfolio" title="${pfHas(t) ? 'In your portfolio. Click to remove' : 'Add to your portfolio'}">${starSvg}</button>`;
+
+/* ---------- this browser's copy (sample data) ---------- */
+const pfLocal = {
+  load(){
+    try { const d = JSON.parse(store.get('ff-pf', '') || '{}');
+      return { holdings: (Array.isArray(d.holdings) ? d.holdings : []).filter(h => h && TICKER_OK.test(h.ticker)), rules: { ...PF_RULES, ...(d.rules || {}) } };
+    } catch (e) { return { holdings: [], rules: { ...PF_RULES } }; }
+  },
+  save(p){ store.set('ff-pf', JSON.stringify(p)); },
+  alerts(){
+    try { const a = JSON.parse(store.get('ff-pf-alerts', '') || '{}');
+      return { events: a.events || [], fired: a.fired || {}, disarmed: a.disarmed || [], nextId: a.nextId || 1 };
+    } catch (e) { return { events: [], fired: {}, disarmed: [], nextId: 1 }; }
+  },
+  saveAlerts(a){ a.events = a.events.slice(-200); store.set('ff-pf-alerts', JSON.stringify(a)); }
+};
+
+/* the same checks the server makes, so a typo is caught before saving */
+function cleanHolding(h){
+  const t = String(h.ticker || '').trim().toUpperCase().replace(/^\$/, '');
+  if (!TICKER_OK.test(t)) throw new Error(`“${t.slice(0, 12)}” isn't a ticker: 1 to 10 letters, digits, dots or dashes.`);
+  const num = (v, what) => {
+    if (v === '' || v == null) return null;
+    const n = Number(v); if (!Number.isFinite(n) || n <= 0) throw new Error(`${what} must be a number above 0.`);
+    return n;
+  };
+  const out = { ticker: t, shares: num(h.shares, 'Shares'), cost: num(h.cost, 'Cost per share'), above: num(h.above, 'Alert above'),
+    below: num(h.below, 'Alert below'), muted: !!h.muted, note: String(h.note || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+    added: h.added || new Date().toISOString() };
+  if (out.above != null && out.below != null && out.below >= out.above) throw new Error('The “below” level must be under the “above” level.');
+  return out;
+}
+
+/* ---------- load ---------- */
+async function loadPortfolio(){
+  if (LOCAL_PF){
+    const p = pfLocal.load(); pf.holdings = p.holdings; pf.rules = p.rules;
+    pf.quotes = new Map(state.rows.filter(r => pfHas(r.ticker)).map(r => [r.ticker, r]));
+    pf.missing = state.rows.length ? pf.holdings.filter(h => !pf.quotes.has(h.ticker)).map(h => h.ticker) : [];
+    takeEvents(pfLocal.alerts().events);
+    Object.assign(pf, { loaded: true, error: null, updatedAt: state.updatedAt });
+    return pfPaint();
+  }
+  if (pf.loading) return;
+  const seq = ++pf.seq; pf.loading = true; paintPfStatus();
+  try {
+    const u = new URL(CONFIG.PORTFOLIO_URL, location.href); u.searchParams.set('since', pf.primed ? pf.lastId : 0);
+    const res = await fetch(u, { headers: { Accept: 'application/json' } });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.detail || 'Portfolio API responded ' + res.status);
+    if (seq !== pf.seq) return;
+    applyPortfolio(d);
+  } catch (e) {
+    if (seq === pf.seq) pf.error = e.message || 'Request failed';
+  } finally {
+    if (seq === pf.seq){ pf.loading = false; pfPaint(); }
+  }
+}
+function applyPortfolio(d){
+  pf.holdings = d.holdings || []; pf.rules = { ...PF_RULES, ...(d.rules || {}) };
+  pf.quotes = new Map((d.quotes || []).map(r => [r.ticker, derive({ ...r })]));
+  pf.missing = d.missing || []; pf.error = d.error || null; pf.push = d.push || null; pf.watcher = d.watcher || null;
+  pf.updatedAt = new Date(d.updatedAt || Date.now()); pf.loaded = true;
+  if (pf.editing && !pfHas(pf.editing)) pf.editing = null;
+  if (d.alerts) takeEvents(d.alerts.events || [], d.alerts.lastId);
+}
+
+/* New alerts since the last look. The first answer after the page opens only fills the list;
+   later ones pop up. If the server's ids went backwards, its alert file was replaced, so start over. */
+function takeEvents(evs, lastId){
+  if (lastId != null && lastId < pf.lastId){ pf.events = []; pf.lastId = 0; pf.primed = false; if (pf.seen > lastId){ pf.seen = lastId; store.set('ff-pf-seen', lastId); } }
+  const known = new Set(pf.events.map(e => e.id));
+  const fresh = evs.filter(e => e && !known.has(e.id));
+  if (fresh.length) pf.events = pf.events.concat(fresh).sort((a, b) => a.id - b.id).slice(-300);
+  const newest = pf.events.length ? pf.events[pf.events.length - 1].id : 0;
+  if (pf.primed && fresh.length) notifyAlerts(fresh);
+  pf.lastId = Math.max(lastId || 0, newest, pf.lastId);
+  pf.primed = true;
+  if (state.view === 'Portfolio' && !document.hidden) markSeen(); else paintBell();
+}
+
+/* ---------- save ---------- */
+let pfChain = Promise.resolve();
+function savePortfolio(next, done){
+  const prev = { holdings: pf.holdings, rules: pf.rules };
+  pf.holdings = next.holdings; pf.rules = next.rules;            // show it at once; undone below if the save fails
+  afterPortfolioChange();
+  if (LOCAL_PF){ pfLocal.save(next); loadPortfolio(); if (done) done(true); pfLocalCheck(); return Promise.resolve(true); }   // an alert pop-up wins over the Added note
+  const seq = ++pf.saveSeq; pf.seq++; pf.loading = false;       // drop any refresh already in flight
+  pfChain = pfChain.then(async () => {
+    try {
+      const res = await fetch(CONFIG.PORTFOLIO_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(next) });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.detail || 'the server answered ' + res.status);
+      if (seq === pf.saveSeq){ applyPortfolio(d); afterPortfolioChange(); }
+      if (done) done(true);
+      return true;
+    } catch (e) {
+      if (seq === pf.saveSeq){ pf.holdings = prev.holdings; pf.rules = prev.rules; afterPortfolioChange(); }
+      toast(`Couldn't save the portfolio: ${e.message}`);
+      if (done) done(false, e.message);
+      return false;
+    }
+  });
+  return pfChain;
+}
+function addStock(t, extra){
+  t = String(t || '').trim().toUpperCase().replace(/^\$/, '');
+  if (pfHas(t)) return toast(`${t} is already in your portfolio.`);
+  if (pf.holdings.length >= 100) return toast('A portfolio can hold up to 100 stocks. Remove one to add another.');
+  let h; try { h = cleanHolding({ ticker: t, ...(extra || {}) }); } catch (e) { return toast(e.message); }
+  savePortfolio({ holdings: [...pf.holdings, h], rules: pf.rules }, ok => { if (ok) toast(`Added ${t} to your portfolio.`); });
+}
+function removeStock(t){
+  const i = pf.holdings.findIndex(h => h.ticker === t); if (i < 0) return;
+  const gone = pf.holdings[i];
+  if (pf.editing === t) pf.editing = null;
+  savePortfolio({ holdings: pf.holdings.filter(h => h.ticker !== t), rules: pf.rules }, ok => {
+    if (!ok) return;
+    const kept = gone.shares != null || gone.cost != null || gone.above != null || gone.below != null;
+    toast(`Removed ${t}${kept ? ', with its shares and alert levels' : ''}.`, { label: 'Undo', fn: () => {
+      if (pfHas(t)) return;
+      const list = pf.holdings.slice(); list.splice(Math.min(i, list.length), 0, gone);
+      savePortfolio({ holdings: list, rules: pf.rules });
+    } });
+  });
+}
+const toggleStar = t => pfHas(t) ? removeStock(t) : addStock(t);
+
+/* everything outside the Portfolio page that shows a star */
+function afterPortfolioChange(){
+  if (state.tab === 'charts') grid.cards.forEach(c => c.el.classList.toggle('mine', pfHas(c.t)));
+  else renderTable();
+  if (state.selected) paintDrawerStar();
+  paintChartStar();
+  fillTickers();
+  pfPaint();
+}
+
+/* ---------- paint ---------- */
+function pfPaint(){
+  paintStrip(); paintBell();
+  if (state.view !== 'Portfolio') return;
+  paintPfStatus(); renderPfTable(); paintPfAlerts(); paintRules(); paintNotify();
+}
+function paintPfStatus(){
+  const n = pf.holdings.length;
+  pfdom.sub.textContent = n ? `${plural(n, 'stock')}${LOCAL_PF ? ', saved in this browser' : ''}` : '';
+  pfdom.pulse.className = 'pulse ' + (pf.error ? 'err' : pf.loaded ? 'on' : '');
+  const when = pf.updatedAt ? pf.updatedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
+  if (pf.error){ pfdom.status.innerHTML = `<b>Prices unreachable.</b> ${esc(pf.error)}`; return; }
+  if (LOCAL_PF){ pfdom.status.innerHTML = `<b>Sample prices</b>${when ? ', updated ' + when : ''}`; return; }
+  pfdom.status.innerHTML = pf.loading && !pf.loaded ? '<b>Loading</b>' : `<b>Live</b>${when ? ', updated ' + when : ''}, every ${PF_POLL}s`;
+}
+
+function paintStrip(){
+  const hs = pf.holdings;
+  pfdom.strip.hidden = !hs.length;
+  if (!hs.length) return setHTML(pfdom.strip, '');
+  const hot = new Set(pf.events.filter(e => e.ticker && isToday(e.t)).map(e => e.ticker));
+  const cur = state.view === 'Charts' ? chart.ticker : state.selected;
+  setHTML(pfdom.strip, `<button class="ps-lab" type="button" data-pf-go title="Open the Portfolio page">${starSvg}Portfolio</button>` + hs.map(h => {
+    const q = pfQuote(h.ticker), title = (q && q.company ? q.company : h.ticker) + (hot.has(h.ticker) ? ', alert today' : '');
+    return `<button class="ps${hot.has(h.ticker) ? ' hot' : ''}" type="button" data-pf-open="${esc(h.ticker)}" title="${esc(title)}"${h.ticker === cur ? ' aria-current="true"' : ''}><b>${esc(h.ticker)}</b>`
+      + (q && q.price != null ? `<span>${fmtN(q.price)}</span><span class="${sc(q.change)}">${fmtP(q.change)}</span>` : '<span class="flat">–</span>') + '</button>';
+  }).join(''));
+}
+function paintBell(){
+  const n = pf.events.filter(e => e.id > pf.seen).length;
+  pfdom.bellN.hidden = !n; pfdom.bellN.textContent = n > 99 ? '99+' : n;
+  pfdom.bell.setAttribute('aria-label', n ? `${plural(n, 'new alert')}. Open the Portfolio page` : 'Alerts. Open the Portfolio page');
+  pfdom.navN.hidden = !n; pfdom.navN.textContent = n > 99 ? '99+' : n;
+}
+function markSeen(){
+  if (pf.seen !== pf.lastId){ pf.seen = pf.lastId; store.set('ff-pf-seen', pf.seen); }
+  paintBell();
+}
+
+/* ---------- the table ---------- */
+const PF_COLS = [
+  { key: 'ticker', label: 'Ticker', left: true, cls: 'c-tk' },
+  { key: 'company', label: 'Company', left: true },
+  { key: 'price', label: 'Price' }, { key: 'change', label: 'Change' }, { key: 'dayPL', label: 'Day P/L' },
+  { key: 'shares', label: 'Shares' }, { key: 'cost', label: 'Cost / share' }, { key: 'value', label: 'Value' },
+  { key: 'gain', label: 'Total gain' }, { key: 'relVolume', label: 'Rel volume' }, { key: 'pos52', label: '52W range' },
+  { key: 'alerts', label: 'Alerts', left: true, sortable: false }, { key: 'acts', label: '', sortable: false }
+];
+function pfRows(){
+  return pf.holdings.map((h, i) => {
+    const q = pfQuote(h.ticker), price = q ? q.price : null, n = h.shares;
+    const prev = q ? (q.prevClose ?? (q.change != null && price != null ? price / (1 + q.change / 100) : null)) : null;
+    const hi = q && has(q.high52) && price != null ? price / (1 + q.high52 / 100) : null;
+    const lo = q && has(q.low52) && price != null ? price / (1 + q.low52 / 100) : null;
+    return { h, q, i, added: i, ticker: h.ticker, company: q ? q.company : null, price, change: q ? q.change : null,
+      dayPL: n != null && price != null && prev ? n * (price - prev) : null, prevValue: n != null && prev ? n * prev : null,
+      shares: n, cost: h.cost, value: n != null && price != null ? n * price : null,
+      gain: n != null && h.cost != null && price != null ? n * (price - h.cost) : null,
+      gainPct: h.cost != null && price != null ? (price / h.cost - 1) * 100 : null,
+      relVolume: q ? q.relVolume : null, hi, lo, pos52: hi != null && lo != null && hi > lo ? clamp((price - lo) / (hi - lo) * 100, 0, 100) : null };
+  });
+}
+function pfSorted(rows){
+  const k = pf.sort.key, dir = pf.sort.dir === 'asc' ? 1 : -1;
+  return rows.slice().sort((a, b) => {
+    const va = a[k], vb = b[k], na = va == null || Number.isNaN(va), nb = vb == null || Number.isNaN(vb);
+    if (na || nb) return na && nb ? a.i - b.i : na ? 1 : -1;
+    return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * dir;
+  });
+}
+function pfCell(c, r){
+  const h = r.h, t = esc(r.ticker);
+  switch (c.key){
+    case 'ticker': return `<span class="pf-tk">${starBtn(r.ticker)}<button class="tk" type="button" data-pf-open="${t}" aria-label="${t}, open details">${t}</button></span>`;
+    case 'company':
+      if (r.q) return `<span class="ellip" title="${esc(r.company || '')}">${esc(r.company || '')}</span>`;
+      if (pf.missing.includes(r.ticker)) return `<span class="warn" title="${LOCAL_PF ? 'The sample data has no prices for this ticker.' : 'Finviz returned no row for this ticker. Check the spelling.'}">${LOCAL_PF ? 'No sample prices' : 'No Finviz quote'}</span>`;
+      return pf.loaded ? '<span class="flat">–</span>' : '<span class="sk"></span>';
+    case 'price': return fmtN(r.price);
+    case 'change': return r.change == null ? '–' : `<span class="${sc(r.change)}">${fmtP(r.change)}</span>`;
+    case 'dayPL': return smoney(r.dayPL);
+    case 'shares': return r.shares == null ? '<span class="flat">–</span>' : fmtN(r.shares, r.shares % 1 ? 2 : 0);
+    case 'cost': return money(r.cost);
+    case 'value': return money(r.value);
+    case 'gain': return r.gainPct == null ? '–' : (r.gain == null ? '' : smoney(r.gain)) + `<small class="${sc(r.gainPct)}">${fmtP(r.gainPct, 1)}</small>`;
+    case 'relVolume': return r.relVolume == null ? '–' : `<span class="${pf.rules.relVolume && r.relVolume >= pf.rules.relVolume ? 'warn' : ''}">${r.relVolume.toFixed(2)}x</span>`;
+    case 'pos52': return r.pos52 == null ? '–' : `<span class="r52m" role="img" aria-label="${r.pos52.toFixed(0)}% of the way from the 52-week low to the high" title="Low ${fmtN(r.lo)}, high ${fmtN(r.hi)}"><i style="left:${r.pos52}%"></i></span>`;
+    case 'alerts': {
+      const today = pf.events.filter(e => e.ticker === r.ticker && isToday(e.t)).length;
+      const bits = [];
+      if (h.muted) bits.push('<span class="chip plain">Muted</span>');
+      if (h.above != null) bits.push(`<span title="Alert when the price reaches this or higher">↑ <b>${fmtN(h.above)}</b></span>`);
+      if (h.below != null) bits.push(`<span title="Alert when the price falls to this or lower">↓ <b>${fmtN(h.below)}</b></span>`);
+      if (today) bits.push(`<span class="chip warn">${today} today</span>`);
+      return bits.length ? `<span class="lv">${bits.join('')}</span>` : '<span class="flat">Rules only</span>';
+    }
+    case 'acts': return `<button class="lbtn" type="button" data-pf-edit="${t}" aria-expanded="${pf.editing === r.ticker}">Edit</button><button class="lbtn" type="button" data-pf-chart="${t}">Chart</button>`;
+  }
+  return '';
+}
+function editRow(r, span){
+  const h = r.h, v = x => x == null ? '' : x;
+  return `<tr class="pf-edit" data-edit="${esc(r.ticker)}"><td colspan="${span}"><form class="pf-form" data-pf-form="${esc(r.ticker)}" novalidate>
+    <label class="f"><span>Shares</span><input type="number" name="shares" inputmode="decimal" min="0" step="any" value="${v(h.shares)}" placeholder="None"></label>
+    <label class="f"><span>Cost per share</span><input type="number" name="cost" inputmode="decimal" min="0" step="any" value="${v(h.cost)}" placeholder="None"></label>
+    <label class="f"><span>Alert at or above</span><input type="number" name="above" inputmode="decimal" min="0" step="any" value="${v(h.above)}" placeholder="No level"></label>
+    <label class="f"><span>Alert at or below</span><input type="number" name="below" inputmode="decimal" min="0" step="any" value="${v(h.below)}" placeholder="No level"></label>
+    ${r.price != null ? `<button class="lbtn" type="button" data-pf-band="${esc(r.ticker)}" title="Set the levels 5% above and below ${fmtN(r.price)}">±5% from now</button>` : ''}
+    <label class="f wide"><span>Note</span><input type="text" name="note" maxlength="120" value="${esc(h.note || '')}" placeholder="Why you're watching it"></label>
+    <label class="chk"><input type="checkbox" name="muted"${h.muted ? ' checked' : ''}><span>Mute alerts for ${esc(r.ticker)}</span></label>
+    <span class="acts"><button class="btn btn-primary" type="submit">Save</button><button class="btn" type="button" data-pf-cancel>Cancel</button><button class="lbtn danger" type="button" data-pf-remove="${esc(r.ticker)}">Remove ${esc(r.ticker)}</button></span>
+    <span class="pf-err" data-pf-ferr role="alert" hidden></span>
+  </form></td></tr>`;
+}
+function renderPfTable(){
+  const rows = pfRows();
+  paintPfTiles(rows);
+  const editing = pf.editing && pfdom.tbl.querySelector('.pf-edit');
+  if (editing && editing.contains(document.activeElement)){            // don't wipe what's being typed: refresh the numbers only
+    $$('tbody tr[data-t]', pfdom.tbl).forEach(tr => {
+      const r = rows.find(x => x.ticker === tr.dataset.t); if (!r) return;
+      PF_COLS.forEach((c, i) => { if (!['ticker', 'acts'].includes(c.key)) setHTML(tr.cells[i], pfCell(c, r)); });
+    });
+    return;
+  }
+  pfdom.empty.hidden = !!rows.length; pfdom.tbl.hidden = !rows.length;
+  if (!rows.length){
+    pfdom.empty.innerHTML = `${starSvg}<p>No stocks in your portfolio yet</p><span>Type a ticker above, or click the star next to any ticker in the screener tables, in a row's details, or on the Quote page.</span>`;
+    pfdom.tbl.innerHTML = '';
+    return;
+  }
+  const head = '<thead><tr>' + PF_COLS.map(c => {
+    const on = pf.sort.key === c.key, aria = on ? (pf.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    const inner = c.sortable === false ? `<span class="th-in ${c.left ? 'l' : ''}">${c.label}</span>`
+      : `<button class="th-in ${c.left ? 'l' : ''}" type="button" data-pf-sort="${c.key}">${c.label}<span class="arr" aria-hidden="true">${on ? (pf.sort.dir === 'asc' ? '↑' : '↓') : ''}</span></button>`;
+    return `<th scope="col" aria-sort="${aria}"${c.cls ? ` class="${c.cls}"` : ''}>${inner}</th>`;
+  }).join('') + '</tr></thead>';
+  const body = pfSorted(rows).map(r => `<tr data-t="${esc(r.ticker)}">` + PF_COLS.map(c => {
+    const cls = [c.left ? 'l' : '', c.cls || ''].filter(Boolean).join(' ');
+    return `<td${cls ? ` class="${cls}"` : ''}>${pfCell(c, r)}</td>`;
+  }).join('') + '</tr>' + (pf.editing === r.ticker ? editRow(r, PF_COLS.length) : '')).join('');
+  const tot = k => sumOf(rows.map(r => r[k]));
+  const foot = rows.some(r => r.value != null) ? '<tfoot><tr>' + PF_COLS.map(c => {
+    const cls = [c.left ? 'l' : '', c.cls || ''].filter(Boolean).join(' ');
+    const v = c.key === 'ticker' ? 'Total' : c.key === 'dayPL' ? smoney(tot('dayPL')) : c.key === 'value' ? money(tot('value')) : c.key === 'gain' ? smoney(tot('gain')) : '';
+    return `<td${cls ? ` class="${cls}"` : ''}>${v}</td>`;
+  }).join('') + '</tr></tfoot>' : '';
+  pfdom.tbl.innerHTML = head + '<tbody>' + body + '</tbody>' + foot;
+}
+function paintPfTiles(rows){
+  const q = rows.filter(r => r.price != null);
+  const up = q.filter(r => r.change > 0.004).length, down = q.filter(r => r.change < -0.004).length;
+  const value = sumOf(rows.map(r => r.value)), day = sumOf(rows.map(r => r.dayPL)), prevV = sumOf(rows.filter(r => r.dayPL != null).map(r => r.prevValue));
+  const gain = sumOf(rows.map(r => r.gain)), basis = sumOf(rows.filter(r => r.gain != null).map(r => r.shares * r.cost));
+  const top = q.filter(r => r.change != null).sort((a, b) => Math.abs(b.change) - Math.abs(a.change))[0];
+  const today = pf.events.filter(e => e.ticker && isToday(e.t));
+  const tile = (k, big, sub) => `<div class="tile"><dt>${k}</dt><dd><span class="big">${big}</span>${sub ? `<span class="sub">${sub}</span>` : ''}</dd></div>`;
+  setHTML(pfdom.tiles,
+    tile('Stocks', fmtN(rows.length, 0), q.length ? `${up} up, ${down} down${top ? `; biggest move ${esc(top.ticker)} <span class="${sc(top.change)}">${fmtP(top.change)}</span>` : ''}` : '')
+    + tile('Value', value == null ? '–' : money(value), value == null ? 'Add shares to a stock with Edit' : '')
+    + tile('Day P/L', day == null ? '–' : smoney(day), day != null && prevV ? `<span class="${sc(day)}">${fmtP(day / prevV * 100)}</span> on yesterday's close` : 'Needs shares')
+    + tile('Total gain', gain == null ? '–' : smoney(gain), gain != null && basis ? `<span class="${sc(gain)}">${fmtP(gain / basis * 100)}</span> on ${money(basis)} cost` : 'Needs shares and cost')
+    + tile('Alerts today', fmtN(today.length, 0), today.length ? esc(today[today.length - 1].title) : (pf.rules.enabled ? 'None yet' : '<span class="warn">Alerts are off</span>')));
+}
+
+/* ---------- alert list ---------- */
+const KIND_ICON = { day: ['%', 'Day move'], fast: ['⚡', 'Fast move'], volume: ['V', 'Volume'], high: ['H', '52-week high'], low: ['L', '52-week low'], above: ['↑', 'Price level'], below: ['↓', 'Price level'], test: ['✓', 'Test'] };
+function paintPfAlerts(){
+  const list = pf.events.slice().reverse();
+  pfdom.seenBtn.disabled = !pf.events.some(e => e.id > pf.seen); pfdom.clearBtn.disabled = !list.length;
+  pfdom.alHint.textContent = list.length ? `${plural(list.length, 'alert')}, newest first.` : '';
+  if (!list.length){
+    setHTML(pfdom.alerts, `<li class="none"><b>No alerts yet</b>${pf.holdings.length ? (pf.rules.enabled ? 'They appear here, pop up on every page, and go to the places listed under Where alerts go.' : 'Alerts are off. Turn them on under Alert rules.') : 'Add stocks first; the rules then watch them.'}</li>`);
+    return;
+  }
+  let day = '', html = '';
+  for (const e of list){
+    const d = new Date(e.t * 1000), label = d.toDateString() === new Date().toDateString() ? 'Today' : d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    if (label !== day){ day = label; html += `<li class="fday">${label}</li>`; }
+    const [icon, kind] = KIND_ICON[e.kind] || ['•', e.kind];
+    html += `<li class="${e.id > pf.visitSeen ? 'unseen' : ''}"><span class="al-ic ${e.kind === 'test' ? 'test' : e.dir === 'down' ? 'down' : 'up'}" title="${esc(kind)}">${icon}</span>`
+      + `<span class="al-t">${e.ticker ? `<button class="tkb" type="button" data-pf-open="${esc(e.ticker)}">${esc(e.ticker)}</button>` : ''}${esc(e.title)}</span>`
+      + `<time datetime="${new Date(e.t * 1000).toISOString()}">${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>`
+      + `<span class="al-b">${esc(e.body)}</span></li>`;
+  }
+  setHTML(pfdom.alerts, html);
+}
+
+/* ---------- rules form ---------- */
+function paintRules(){
+  const r = pf.rules;
+  if (!pf.rulesDirty && !pfdom.rules.contains(document.activeElement)){
+    pfdom.rOn.checked = r.enabled; pfdom.rHl.checked = r.newHighLow;
+    pfdom.rDay.value = r.dayMove; pfdom.rVol.value = r.relVolume; pfdom.rFast.value = r.fastMove; pfdom.rWin.value = r.fastWindow;
+  }
+  const on = [];
+  if (r.dayMove) on.push(`a stock is up or down ${r.dayMove}% on the day (and again at ${r.dayMove * 2}%, ${r.dayMove * 3}% …)`);
+  if (r.fastMove) on.push(`it moves ${r.fastMove}% within ${r.fastWindow} minutes`);
+  if (r.relVolume) on.push(`it trades at ${r.relVolume}× its average volume`);
+  if (r.newHighLow) on.push('it makes a new 52-week high or low');
+  pfdom.rExplain.innerHTML = !r.enabled ? '<span class="warn">Alerts are off for every stock.</span>'
+    : (on.length ? 'You get an alert when ' + on.join(', or when ') + '. Each fires once a session.' : 'Only the price levels set on each stock are watched.')
+      + (r.fastMove && !LOCAL_PF && pf.watcher ? ` Fast moves are measured from the server's checks, every ${pf.watcher.poll}s.` : '');
+  pfdom.rules.querySelectorAll('input[type=number]').forEach(i => { i.disabled = !pfdom.rOn.checked; });
+  pfdom.rHl.disabled = !pfdom.rOn.checked;
+}
+pfdom.rules.addEventListener('input', () => { pf.rulesDirty = true; pfdom.rMsg.textContent = 'Not saved yet'; pfdom.rMsg.className = 'set-msg'; paintRules(); });
+pfdom.rules.addEventListener('submit', e => {
+  e.preventDefault();
+  const num = (i, key, label) => {
+    const n = i.value === '' ? 0 : Number(i.value);
+    if (!Number.isFinite(n) || n < 0) throw new Error(`${label} must be 0 or more.`);
+    const [lo, hi] = PF_RANGES[key]; if (n && (n < lo || n > hi)) throw new Error(`${label}: use 0 (off) or ${lo} to ${hi}.`);
+    return n;
+  };
+  let rules;
+  try {
+    const win = Math.round(Number(pfdom.rWin.value));
+    if (!(win >= 2 && win <= 120)) throw new Error('The fast move window must be 2 to 120 minutes.');
+    rules = { enabled: pfdom.rOn.checked, newHighLow: pfdom.rHl.checked, dayMove: num(pfdom.rDay, 'dayMove', 'Day move'),
+      relVolume: num(pfdom.rVol, 'relVolume', 'Volume'), fastMove: num(pfdom.rFast, 'fastMove', 'Fast move'), fastWindow: win };
+  } catch (err) { pfdom.rMsg.textContent = err.message; pfdom.rMsg.className = 'set-msg err'; return; }
+  pfdom.rMsg.textContent = 'Saving…'; pfdom.rMsg.className = 'set-msg';
+  savePortfolio({ holdings: pf.holdings, rules }, (ok, why) => {
+    pf.rulesDirty = !ok;
+    pfdom.rMsg.textContent = ok ? 'Saved' : `Not saved: ${why}`; pfdom.rMsg.className = 'set-msg ' + (ok ? 'ok' : 'err');
+    paintRules();
+  });
+});
+
+/* ---------- where alerts go ---------- */
+const notifState = () => !('Notification' in window) ? 'none' : !window.isSecureContext ? 'insecure' : Notification.permission;
+function paintNotify(){
+  const row = (title, sub, right) => `<div class="nrow"><span>${title}<small>${sub}</small></span>${right}</div>`;
+  const chip = (on, text) => `<span class="chip ${on === true ? 'up' : on === false ? 'plain' : 'down'}">${text}</span>`;
+  const ns = notifState();
+  const browser = { granted: [true, 'On', 'Shown by your system even when this tab is in the background, while the page is open.'],
+    denied: [null, 'Blocked', "This browser blocks them for this site. Allow notifications in the site settings (the icon left of the address), then reload."],
+    default: [false, 'Off', 'Shown by your system even when this tab is in the background, while the page is open.'],
+    insecure: [false, 'Unavailable', 'Browsers allow notifications only on https or on this computer (http://127.0.0.1). Open FlashFeed there.'],
+    none: [false, 'Unavailable', "This browser doesn't support notifications."] }[ns];
+  const push = pf.push || {}, last = push.last || {};
+  const since = iso => { const t = Date.parse(iso); return Date.now() - t < 60e3 ? 'just now' : ago(t); };
+  const lastErr = k => last[k] && !last[k].ok ? ` <span class="warn">Last send failed: ${esc(last[k].error)}</span>` : last[k] ? ' Last sent ' + since(last[k].at) + '.' : '';
+  const w = pf.watcher;
+  let html = row('On every FlashFeed page', 'A pop-up, the bell count in the top bar, and this list.', chip(true, 'On'))
+    + row('Browser notifications', browser[2], ns === 'default' ? '<button class="lbtn" type="button" id="pf-allow">Turn on</button>' : chip(browser[0], browser[1]))
+    + row('Sound', 'A short tone with each alert: higher for up, lower for down.', `<input type="checkbox" id="pf-sound" aria-label="Play a sound with each alert"${pf.sound ? ' checked' : ''} style="width:18px;height:18px;accent-color:var(--accent)">`);
+  if (LOCAL_PF){
+    html += row('Phone and chat', 'Sample mode: alerts run in this browser on sample prices. Started from your FlashFeed server, alerts can also go to your phone (ntfy) or a Discord or Slack channel.', chip(false, 'Needs server'));
+  } else {
+    html += row('Phone (ntfy)', push.ntfy ? `Sent to your ntfy topic${push.ntfyServer && !/ntfy\.sh$/.test(push.ntfyServer) ? ' on ' + esc(push.ntfyServer) : ''}, page open or not.${lastErr('ntfy')}`
+        : 'Install the free ntfy app, subscribe to a long, hard-to-guess topic name, and put it in <code>.env</code> as <code>NTFY_TOPIC=</code>. Restart the server.', chip(!!push.ntfy, push.ntfy ? 'On' : 'Off'))
+      + row('Discord or Slack', push.webhook ? `Posted to your webhook.${lastErr('webhook')}` : 'Paste an incoming-webhook URL into <code>.env</code> as <code>ALERT_WEBHOOK=</code>. Restart the server.', chip(!!push.webhook, push.webhook ? 'On' : 'Off'))
+      + (w ? row('Server price checks', `Every ${w.poll}s ${w.anytime ? 'at any hour' : 'while the market is open'} (${w.marketOpen ? 'open now' : 'closed now'}), page open or not.${w.lastCheck ? ' Last check ' + since(w.lastCheck) + '.' : ''}${w.lastError ? ` <span class="warn">${esc(w.lastError)}</span>` : ''}`,
+          chip(w.checking ? true : false, w.checking ? 'Checking' : 'Waiting')) : '');
+  }
+  html += `<div class="nrow"><span>Try it<small>Sends a test alert everywhere listed above.</small></span><button class="lbtn" type="button" id="pf-test">Send a test alert</button></div>`;
+  setHTML(pfdom.notify, html);
+}
+pfdom.notify.addEventListener('click', async e => {
+  if (e.target.id === 'pf-allow'){
+    try { await Notification.requestPermission(); } catch (err) {}
+    paintNotify();
+    if (Notification.permission === 'granted') toast('Browser notifications are on.');
+  }
+  if (e.target.id === 'pf-test'){
+    e.target.disabled = true;
+    try {
+      if (LOCAL_PF){
+        const a = pfLocal.alerts();
+        a.events.push({ id: a.nextId++, t: Date.now() / 1000, ticker: '', kind: 'test', dir: 'up', title: 'Test alert from FlashFeed', body: 'If you can read this, portfolio alerts reach you here.' });
+        pfLocal.saveAlerts(a); takeEvents(a.events); pfPaint();
+      } else {
+        const res = await fetch(CONFIG.ALERTS_TEST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        if (!res.ok) throw new Error('the server answered ' + res.status);
+        await loadPortfolio();
+        setTimeout(loadPortfolio, 2500);                 // the phone and webhook sends finish in the background
+      }
+    } catch (err) { toast(`Test alert failed: ${err.message}`); }
+    finally { e.target.disabled = false; }
+  }
+});
+pfdom.notify.addEventListener('change', e => {
+  if (e.target.id !== 'pf-sound') return;
+  pf.sound = e.target.checked; store.set('ff-pf-sound', pf.sound ? '1' : '0');
+  if (pf.sound) beep('up');                                // also unlocks audio, which browsers allow only after a click
+});
+
+/* ---------- pop-ups ---------- */
+let actx = null;
+function beep(dir){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    const [a, b] = dir === 'down' ? [660, 440] : [880, 1175];
+    o.type = 'sine'; o.frequency.setValueAtTime(a, t); o.frequency.setValueAtTime(b, t + 0.12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.34);
+  } catch (e) {}
+}
+function notifyAlerts(list){
+  const e = list[list.length - 1];
+  toast(list.length > 1 ? `${e.title}, and ${plural(list.length - 1, 'more alert')}.` : `${e.title}. ${e.body}`,
+    list.length > 1 ? { label: 'See all', fn: () => openAlerts() } : e.ticker ? { label: 'Open', fn: () => pfOpen(e.ticker) } : null);
+  if (pf.sound) beep(e.dir);
+  pfdom.bell.classList.remove('ring'); void pfdom.bell.offsetWidth; pfdom.bell.classList.add('ring');
+  if (notifState() === 'granted'){
+    list.slice(-4).forEach(ev => {
+      try {
+        const n = new Notification(ev.title, { body: ev.body, tag: 'flashfeed-alert-' + ev.id });   // one per alert, however many tabs are open
+        n.onclick = () => { window.focus(); if (ev.ticker) pfOpen(ev.ticker); else openAlerts(); n.close(); };
+      } catch (err) {}
+    });
+  }
+}
+function openAlerts(){ showPage('Portfolio'); requestAnimationFrame(() => $('#pf-alert-card').scrollIntoView({ block: 'start', behavior: 'smooth' })); }
+
+/* ---------- the same rules, run here on sample prices ---------- */
+const pfHist = new Map();
+function pfLocalCheck(){
+  if (!LOCAL_PF || !pf.holdings.length || !state.rows.length) return;
+  const a = pfLocal.alerts(), now = Date.now() / 1000, R = pf.rules, out = [], disarmed = new Set(a.disarmed);
+  const fire = (key, r, kind, dir, title, body) => {
+    if (a.fired[key]) return;
+    a.fired[key] = now;
+    const ev = { id: a.nextId++, t: now, ticker: r.ticker, kind, dir, title, body, price: r.price, change: r.change };
+    a.events.push(ev); out.push(ev);
+  };
+  for (const h of pf.holdings){
+    const r = state.rows.find(x => x.ticker === h.ticker); if (!r || r.price == null) continue;
+    const t = h.ticker, price = r.price, chg = r.change, day = chg == null ? '–' : fmtP(chg);
+    const hist = (pfHist.get(t) || []).concat([[now, price]]).filter(p => now - p[0] <= 7200); pfHist.set(t, hist);
+    if (h.muted || !R.enabled) continue;
+    const session = r.prevClose ? r.prevClose.toFixed(4) : new Date().toDateString();
+    let dayDir = null;
+    if (R.dayMove && chg != null && Math.abs(chg) >= R.dayMove){
+      const d = chg > 0 ? 'up' : 'down', k = Math.floor(Math.abs(chg) / R.dayMove), key = `${t}:day:${d}:${k}:${session}`;
+      if (!a.fired[key]){
+        dayDir = d;
+        for (let i = 1; i < k; i++) a.fired[`${t}:day:${d}:${i}:${session}`] = a.fired[`${t}:day:${d}:${i}:${session}`] || now;
+        fire(key, r, 'day', d, `${t} ${d} ${Math.abs(chg).toFixed(1)}% today`, `${money(price)}, ${day} on the day (alert every ${R.dayMove}%).`);
+      }
+    }
+    if (R.fastMove){
+      const win = R.fastWindow * 60, pts = hist.filter(p => now - p[0] <= win);
+      if (pts.length >= 2){
+        const lo = pts.reduce((m, p) => p[1] < m[1] ? p : m), hi = pts.reduce((m, p) => p[1] > m[1] ? p : m);
+        for (const [d, base] of [['up', lo], ['down', hi]]){
+          const move = (price / base[1] - 1) * 100;
+          if (d === dayDir){ a.fired[`${t}:fast:${d}:${Math.round(now)}`] = now; continue; }
+          if (d === 'up' ? move < R.fastMove : move > -R.fastMove) continue;
+          const last = Math.max(0, ...Object.keys(a.fired).filter(k => k.startsWith(`${t}:fast:${d}:`)).map(k => a.fired[k]));
+          if (now - last >= win) fire(`${t}:fast:${d}:${Math.round(now)}`, r, 'fast', d, `${t} ${d === 'up' ? 'jumped' : 'dropped'} ${Math.abs(move).toFixed(1)}% in ${Math.max(1, Math.round((now - base[0]) / 60))} min`, `${money(price)}, from ${money(base[1])}. Day change ${day}.`);
+        }
+      }
+    }
+    if (R.relVolume && r.relVolume != null && r.relVolume >= R.relVolume)
+      fire(`${t}:vol:${session}`, r, 'volume', (chg || 0) >= 0 ? 'up' : 'down', `${t} trading at ${r.relVolume.toFixed(1)}× its average volume`, `${money(price)}, ${day} on the day.`);
+    if (R.newHighLow){
+      if (r.high52 != null && r.high52 >= -0.05) fire(`${t}:high:${session}`, r, 'high', 'up', `${t} at a new 52-week high`, `${money(price)}, ${day} today.`);
+      if (r.low52 != null && r.low52 <= 0.05) fire(`${t}:low:${session}`, r, 'low', 'down', `${t} at a new 52-week low`, `${money(price)}, ${day} today.`);
+    }
+    for (const kind of ['above', 'below']){
+      const lv = h[kind]; if (lv == null) continue;
+      const key = `${t}:${kind}:${lv}`, hit = kind === 'above' ? price >= lv : price <= lv;
+      if (hit && !disarmed.has(key)){ disarmed.add(key); delete a.fired[key];
+        fire(key, r, kind, kind === 'above' ? 'up' : 'down', `${t} ${kind === 'above' ? 'rose above' : 'fell below'} ${money(lv)}`, `Now ${money(price)}, ${day} on the day.`); }
+      else if (!hit) disarmed.delete(key);
+    }
+  }
+  a.disarmed = [...disarmed];
+  for (const k of Object.keys(a.fired)) if (now - a.fired[k] > 8 * 86400) delete a.fired[k];
+  pfLocal.saveAlerts(a);
+  if (out.length){ takeEvents(a.events); pfPaint(); }
+}
+
+/* called by doFetch after each screener fetch */
+function pfAfterFetch(){
+  if (LOCAL_PF){ pfLocalCheck(); loadPortfolio(); }
+  else pfPaint();                                          // the strip falls back to screener prices for tickers it shares
+}
+function enterPortfolio(){
+  pf.visitSeen = pf.seen;
+  markSeen();
+  pfPaint();
+  if (!LOCAL_PF && (!pf.updatedAt || Date.now() - pf.updatedAt > PF_POLL * 1000)) loadPortfolio();
+}
+
+/* ---------- interactions ---------- */
+pfdom.add.addEventListener('submit', e => {
+  e.preventDefault();
+  const fail = m => { pfdom.err.textContent = m; pfdom.err.hidden = false; pfdom.tk.focus(); };
+  pfdom.err.hidden = true;
+  const t = pfdom.tk.value.trim().toUpperCase().replace(/^\$/, '');
+  if (!t) return fail('Type a ticker first.');
+  if (pfHas(t)) return fail(`${t} is already in your portfolio.`);
+  let h; try { h = cleanHolding({ ticker: t, shares: pfdom.sh.value, cost: pfdom.cost.value }); } catch (err) { return fail(err.message); }
+  if (pf.holdings.length >= 100) return fail('A portfolio can hold up to 100 stocks.');
+  savePortfolio({ holdings: [...pf.holdings, h], rules: pf.rules }, (ok, why) => {
+    if (!ok) return fail(why);
+    pfdom.add.reset(); pfdom.tk.focus();
+    toast(`Added ${t}.` + (LOCAL_PF && !state.rows.some(r => r.ticker === t) ? ' There are no sample prices for it.' : ''));
+  });
+});
+pfdom.tk.addEventListener('input', () => { pfdom.err.hidden = true; });
+pfdom.tbl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.pfSort){ const k = b.dataset.pfSort; pf.sort = { key: k, dir: pf.sort.key === k ? (pf.sort.dir === 'asc' ? 'desc' : 'asc') : (['ticker', 'company'].includes(k) ? 'asc' : 'desc') }; store.set('ff-pf-sort', JSON.stringify(pf.sort)); return renderPfTable(); }
+  if (b && b.dataset.star) return toggleStar(b.dataset.star);
+  if (b && b.dataset.pfEdit){ pf.editing = pf.editing === b.dataset.pfEdit ? null : b.dataset.pfEdit; renderPfTable(); const f = pf.editing && $(`[data-pf-form="${CSS.escape(pf.editing)}"] input`, pfdom.tbl); if (f) f.focus(); return; }
+  if (b && b.dataset.pfChart) return openChart(b.dataset.pfChart);
+  if (b && b.dataset.pfRemove) return removeStock(b.dataset.pfRemove);
+  if (b && b.hasAttribute('data-pf-cancel')){ const t = pf.editing; pf.editing = null; renderPfTable(); const x = t && $(`[data-pf-edit="${CSS.escape(t)}"]`, pfdom.tbl); if (x) x.focus(); return; }
+  if (b && b.dataset.pfBand){
+    const q = pfQuote(b.dataset.pfBand), f = b.closest('form'); if (!q || !f) return;
+    const dp = q.price >= 100 ? 2 : q.price >= 1 ? 2 : 4;
+    f.above.value = (q.price * 1.05).toFixed(dp); f.below.value = (q.price * 0.95).toFixed(dp); return;
+  }
+  if (b && b.dataset.pfOpen) return pfOpen(b.dataset.pfOpen, b);
+  if (e.target.closest('.pf-edit, a, input, label')) return;
+  const tr = e.target.closest('tr[data-t]'); if (tr) pfOpen(tr.dataset.t);
+});
+pfdom.tbl.addEventListener('submit', e => {
+  const f = e.target.closest('[data-pf-form]'); if (!f) return;
+  e.preventDefault();
+  const t = f.dataset.pfForm, err = $('[data-pf-ferr]', f), cur = pfHolding(t); if (!cur) return;
+  let h;
+  try { h = cleanHolding({ ...cur, shares: f.shares.value, cost: f.cost.value, above: f.above.value, below: f.below.value, note: f.note.value, muted: f.muted.checked }); }
+  catch (x) { err.textContent = x.message; err.hidden = false; return; }
+  savePortfolio({ holdings: pf.holdings.map(x => x.ticker === t ? h : x), rules: pf.rules }, (ok, why) => {
+    if (!ok){ err.textContent = why; err.hidden = false; return; }
+    pf.editing = null; renderPfTable(); toast(`Saved ${t}.`);
+  });
+});
+pfdom.tbl.addEventListener('keydown', e => { if (e.key === 'Escape' && pf.editing){ e.stopPropagation(); pf.editing = null; renderPfTable(); } });
+pfdom.alerts.addEventListener('click', e => { const b = e.target.closest('[data-pf-open]'); if (b) pfOpen(b.dataset.pfOpen, b); });
+pfdom.seenBtn.addEventListener('click', () => { pf.visitSeen = pf.lastId; markSeen(); paintPfAlerts(); });
+pfdom.clearBtn.addEventListener('click', async () => {
+  if (LOCAL_PF){ const a = pfLocal.alerts(); a.events = []; pfLocal.saveAlerts(a); }
+  else {
+    try { const res = await fetch(CONFIG.ALERTS_CLEAR_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); if (!res.ok) throw new Error('the server answered ' + res.status); }
+    catch (err) { return toast(`Couldn't clear the list: ${err.message}`); }
+  }
+  pf.events = []; markSeen(); pfPaint(); toast('Alert list cleared. Alerts already sent today stay sent.');
+});
+pfdom.strip.addEventListener('click', e => {
+  if (e.target.closest('[data-pf-go]')) return showPage('Portfolio');
+  const b = e.target.closest('[data-pf-open]'); if (b) pfOpen(b.dataset.pfOpen, b);
+});
+pfdom.bell.addEventListener('click', openAlerts);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.view === 'Portfolio') markSeen(); });
+setInterval(() => { if (!LOCAL_PF) loadPortfolio(); else pfPaint(); }, PF_POLL * 1000);
+
+/* stars outside the Portfolio page */
+function paintDrawerStar(){
+  const b = $('#dr-star'); if (!b || !state.selected) return;
+  const on = pfHas(state.selected);
+  b.setAttribute('aria-pressed', on); b.innerHTML = starSvg + (on ? 'In your portfolio' : 'Add to portfolio');
+  b.title = on ? 'Click to remove it' : 'Keep it in the strip at the top and get its alerts';
+  b.className = 'btn' + (on ? ' on-pf' : '');
+}
+function paintChartStar(){
+  const b = $('#c-star'); if (!b) return;
+  const t = chart.ticker, on = pfHas(t);
+  b.dataset.star = t; b.setAttribute('aria-pressed', on);
+  b.setAttribute('aria-label', (on ? 'Remove ' + t + ' from' : 'Add ' + t + ' to') + ' your portfolio'); b.title = on ? 'In your portfolio. Click to remove' : 'Add to your portfolio';
+}
+$('#c-star').innerHTML = starSvg;
+$('#c-star').addEventListener('click', () => toggleStar(chart.ticker));
+
+/* =====================================================================
    INTERACTIONS
    ===================================================================== */
 let toastT;
-// Show a short message at the bottom of the screen.
-function toast(msg){
+// Show a short message at the bottom of the screen, with an optional button.
+function toast(msg, action){                                       // action: { label, fn }, a button in the toast
   if (!msg) return;
-  el.toast.textContent = msg; el.toast.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => el.toast.classList.remove('on'), 4200);
+  el.toast.textContent = msg; el.toast.classList.toggle('act', !!action);
+  if (action){
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = action.label;
+    b.addEventListener('click', () => { el.toast.classList.remove('on', 'act'); action.fn(); });
+    el.toast.append(b);
+  }
+  el.toast.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => el.toast.classList.remove('on', 'act'), action ? 7000 : 4200);
 }
 const rerender = () => { state.offset = 0; renderControls(); renderTable(); };
 
@@ -3780,12 +5017,17 @@ function setSort(key, dir){
 function resetView(){
   if (state.preset) applyPreset(null);
   state.signal = 'none'; state.sortKey = 'ticker'; state.sortDir = 'asc'; state.query = '';
-  state.filters = { sector: '', cap: '', chg: '', pmin: '', pmax: '' };
+  state.filters = {}; saveFilters();
   el.q.value = ''; syncFilterInputs(); rerender();
 }
-function syncFilterInputs(){
-  $('#f-sector').value = state.filters.sector; $('#f-cap').value = state.filters.cap; $('#f-chg').value = state.filters.chg;
-  $('#f-pmin').value = state.filters.pmin; $('#f-pmax').value = state.filters.pmax;
+function syncFilterInputs(){ if (typeof renderFilters === 'function') renderFilters(); }
+function setFilter(id, v){
+  if (v) state.filters[id] = v; else delete state.filters[id];
+  if (id === 'sector' && state.filters.industry){                // keep Industry consistent with the chosen Sector
+    const r = state.rows.find(x => x.industry === state.filters.industry);
+    if (v && r && r.sector !== v) delete state.filters.industry;
+  }
+  saveFilters(); rerender();
 }
 
 el.fetch.addEventListener('click', doFetch);
@@ -3797,11 +5039,28 @@ el.dir.addEventListener('click', () => setSort(state.sortKey, state.sortDir === 
 el.q.addEventListener('input', () => { state.query = el.q.value; rerender(); });
 el.reset.addEventListener('click', () => { resetView(); toast('View reset.'); });
 
-el.ftoggle.addEventListener('click', () => { const open = el.fpanel.hidden; el.fpanel.hidden = !open; el.ftoggle.setAttribute('aria-expanded', open); });
-[['#f-sector','sector'],['#f-cap','cap'],['#f-chg','chg'],['#f-pmin','pmin'],['#f-pmax','pmax']].forEach(([sel, key]) => {
-  $(sel).addEventListener('input', e => { state.filters[key] = e.target.value; rerender(); });
+el.ftoggle.addEventListener('click', () => { state.fopen = !state.fopen; store.set('ff-fopen', state.fopen ? '1' : '0'); renderFilters(); });
+el.fgroups.addEventListener('click', e => {
+  const b = e.target.closest('[data-fg]'); if (!b) return;
+  state.fgroup = b.dataset.fg; store.set('ff-fgroup', state.fgroup); renderFilters();
 });
-$('#f-clear').addEventListener('click', () => { state.filters = { sector: '', cap: '', chg: '', pmin: '', pmax: '' }; syncFilterInputs(); rerender(); });
+el.fgroups.addEventListener('keydown', e => {
+  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const i = FGROUPS.findIndex(g => g[0] === state.fgroup), n = FGROUPS.length;
+  state.fgroup = FGROUPS[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n][0]; store.set('ff-fgroup', state.fgroup);
+  renderFilters(); $(`[data-fg="${state.fgroup}"]`, el.fgroups).focus();
+});
+el.fgrid.addEventListener('change', e => { const s = e.target.closest('[data-f]'); if (s) setFilter(s.dataset.f, s.value); });
+el.fclear.addEventListener('click', () => { state.filters = {}; saveFilters(); rerender(); });
+el.rfilters.addEventListener('click', e => {
+  const b = e.target.closest('[data-unf]'); if (!b) return;
+  const id = b.dataset.unf;
+  if (id === '#signal'){ state.signal = 'none'; rerender(); }
+  else if (id === '#q'){ state.query = ''; el.q.value = ''; rerender(); }
+  else setFilter(id, '');
+  const next = el.rfilters.querySelector('.fchip'); (next || el.q).focus();
+});
+el.rows.addEventListener('change', () => { state.rowsPer = +el.rows.value; store.set('ff-rows', state.rowsPer); renderTable(); });
 
 /* switching tabs keeps the order, the filters and your place in the list */
 function setTab(tab, quiet){
@@ -3813,55 +5072,58 @@ function setTab(tab, quiet){
 }
 el.tabs.addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
-  setTab(b.dataset.tab);
+  goTab(b.dataset.tab);
 });
 el.tabs.addEventListener('keydown', e => {
-  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-  const tabs = $$('.tab', el.tabs), i = tabs.findIndex(t => t.dataset.tab === state.tab);
-  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const tabs = $$('.vtab', el.tabs), i = tabs.findIndex(t => t.dataset.tab === curTab()), n = tabs.length;
+  const next = tabs[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n];
   next.click(); next.focus();
 });
 
 el.tbl.addEventListener('click', e => {
   const s = e.target.closest('[data-sort]');
   if (s){ const k = s.dataset.sort; k === state.sortKey ? setSort(k, state.sortDir === 'asc' ? 'desc' : 'asc') : setSort(k); return; }
+  if (e.target.closest('tr.xrow')) return;
+  const st = e.target.closest('[data-star]'); if (st) return toggleStar(st.dataset.star);
   const tr = e.target.closest('tr[data-t]'); if (tr) openDrawer(tr.dataset.t, tr.querySelector('.tk'));
 });
 el.empty.addEventListener('click', e => { if (e.target.id === 'retry') doFetch(); if (e.target.id === 'retry-reset') resetView(); });
-el.pager.addEventListener('click', e => {
-  const b = e.target.closest('[data-page-go]'); if (!b) return;
-  state.offset = pageOf(view().length).start + (+b.dataset.pageGo) * pageSize(); renderTable();
-  if (state.tab === 'charts') el.tabs.scrollIntoView({ block: 'start' }); else el.wrap.scrollTop = 0;
-});
+function goPage(n){                                              // n is 1-based
+  const size = pageSize(), pages = Math.max(1, Math.ceil(view().length / size));
+  state.offset = (clamp(n, 1, pages) - 1) * size; renderTable();
+  const top = $('.rbar').getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * 0.6) $('.rbar').scrollIntoView({ block: 'start' });
+}
+function onPager(e){
+  const go = e.target.closest('[data-page-go]'), to = e.target.closest('[data-page-to]');
+  if (go) goPage(pageOf(view().length).page + (+go.dataset.pageGo));
+  else if (to) goPage(+to.dataset.pageTo);
+}
+el.pager.addEventListener('click', onPager);
+el.ptop.addEventListener('click', onPager);
+el.pager.addEventListener('change', e => { if (e.target.matches('[data-page-input]')) goPage(+e.target.value || 1); });
+el.pager.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-page-input]')){ e.preventDefault(); goPage(+e.target.value || 1); } });
 
-el.drawer.addEventListener('click', e => {
+el.dbody.addEventListener('click', e => {
   if (e.target.closest('#dr-close')) return closeDrawer();
   if (e.target.closest('#dr-open-chart')){ const t = state.selected; closeDrawer(); return openChart(t); }
   if (e.target.closest('#dr-open-social')){ const t = state.selected; closeDrawer(); return openSocial(t); }
+  if (e.target.closest('#dr-star')) return toggleStar(state.selected);
   const b = e.target.closest('[data-range]');
-  if (b){ state.range = +b.dataset.range; $$('[data-range]', el.drawer).forEach(x => x.setAttribute('aria-pressed', x === b)); paintChart(state.rows.find(r => r.ticker === state.selected)); }
+  if (b){ state.range = +b.dataset.range; $$('[data-range]', el.dbody).forEach(x => x.setAttribute('aria-pressed', x === b)); paintChart(state.rows.find(r => r.ticker === state.selected)); }
 });
-el.drawer.addEventListener('keydown', e => {
-  if (e.key !== 'Tab') return;
-  const f = $$('button,[href],input,select,[tabindex]:not([tabindex="-1"])', el.drawer).filter(x => !x.disabled);
-  if (!f.length) return;
-  const first = f[0], last = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+new ResizeObserver(() => el.wrap.style.setProperty('--wrapw', el.wrap.clientWidth + 'px')).observe(el.wrap);
+
+/* the box in the top bar opens any ticker's full chart */
+el.jump.addEventListener('submit', e => {
+  e.preventDefault();
+  const t = el.jumpQ.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+  if (!t) return;
+  el.jumpQ.value = ''; el.jumpQ.blur(); openChart(t);
 });
 
-/* sidebar (mobile) + placeholders for pages that come later */
-const closeSide = () => { el.side.classList.remove('open'); if (!state.selected) el.scrim.classList.remove('on'); };
-$('#menu').addEventListener('click', () => { el.side.classList.add('open'); el.scrim.classList.add('on'); });
-el.scrim.addEventListener('click', () => { closeDrawer(); closeSide(); });
-$$('.nav-item').forEach(b => b.addEventListener('click', () => {
-  const pg = b.dataset.page;
-  if (pg === 'Charts'){ showPage('Screener'); setTab('charts'); }              // Charts is the screener's Charts tab
-  else if (pg === 'Screener'){ showPage('Screener'); if (state.tab === 'charts') setTab(state.lastTable); }
-  else if (PAGES.includes(pg)) showPage(pg);
-  else toast(`${pg} comes later. This build covers the screener, news, social, charts and settings.`);
-  closeSide();
-}));
 // The top-bar pill says where the screener's numbers come from; clicking it explains.
 if (LIVE_FINVIZ) $('#sample').textContent = 'Live data';
 else if (API_BASE != null) $('#sample').textContent = 'Demo data';
@@ -3869,20 +5131,21 @@ $('#sample').addEventListener('click', () => toast(API_BASE != null && !LIVE_FIN
   ? 'Demo mode: the screener and charts use sample prices because the server has no FINVIZ_TOKEN. News, Social and Settings are live. Add a token to .env and restart to see real Finviz data.'
   : API_BASE != null
   ? (SOURCES.stocktwits ? 'Live data: Finviz and Stocktwits, pulled by your local FlashFeed server.'
-    : 'Live data: Finviz, pulled by your local FlashFeed server. The Social page stays on sample messages until Stocktwits is turned on.')
-  : 'Sample snapshot: prices shift slightly on each fetch. Open the dashboard from your Backend API to see real data.'));
+    : 'Live data: Finviz, pulled by your local FlashFeed server. Social stays on sample messages until Stocktwits is turned on.')
+  : 'Sample snapshot: prices shift slightly on each fetch. Open the dashboard from your FlashFeed server to see real data.'));
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ closeDrawer(); closeSide(); }
-  if (state.view === 'Charts' && (e.key === '[' || e.key === ']') && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); stepChart(e.key === '[' ? -1 : 1); }
-  if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); ({ Charts: cel.tk, Social: social.sview === 'density' ? sdom.tk : pdom.q, News: ndom.q, Settings: setdom.keywords }[state.view] || el.q).focus(); }
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if (e.key === 'Escape' && state.selected && !typing) closeDrawer();
+  if (state.view === 'Charts' && (e.key === '[' || e.key === ']') && !typing){ e.preventDefault(); stepChart(e.key === '[' ? -1 : 1); }
+  if (e.key === '/' && !typing){ e.preventDefault(); ({ Charts: cel.tk, Social: social.sview === 'density' ? sdom.tk : pdom.q, News: ndom.q, Settings: setdom.keywords, Portfolio: pfdom.tk }[state.view] || el.jumpQ).focus(); }
 });
 
 /* theme: follows the viewer's setting until toggled */
 const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 function paintTheme(){ el.theme.innerHTML = ic(isDark() ? 'sun' : 'moon'); el.theme.title = isDark() ? 'Switch to light theme' : 'Switch to dark theme'; }
 const savedTheme = store.get('ff-theme', null);
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';   // dark by default, like a trading screen
 el.theme.addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('ff-theme', t); paintTheme(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { paintTheme(); paintC(); drawGrid(true); });
 el.theme.addEventListener('click', () => { paintC(); drawGrid(true); });
@@ -3893,7 +5156,6 @@ el.theme.addEventListener('click', () => { paintC(); drawGrid(true); });
 $$('[data-icon]').forEach(n => { n.innerHTML = ic(n.dataset.icon); });
 $$('[data-icon-btn]').forEach(n => { n.innerHTML = ic(n.dataset.iconBtn); });
 el.reset.innerHTML = ic('refresh');
-$('#f-sector').innerHTML = '<option value="">All sectors</option>' + SECTORS.map(s => `<option>${esc(s)}</option>`).join('');
 el.interval.value = state.interval;
 paintTheme(); paintMarket(); setInterval(paintMarket, 30000);
 buildPresets(); renderPresets();
@@ -3902,6 +5164,7 @@ if (savedPreset && presets.some(p => p.id === savedPreset)) applyPreset(savedPre
 renderAll();
 showPage(state.view);
 doFetch();
+loadPortfolio();
 })();
 </script>
 </body>

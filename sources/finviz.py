@@ -174,9 +174,11 @@ def _screener_params() -> dict:
     return params
 
 
-def screener() -> list[dict]:
-    """/export/screener -> one dict per ticker with the fields the dashboard reads."""
-    rows = _get_csv("/export/screener", _screener_params())
+def screener(tickers: list[str] | None = None) -> list[dict]:
+    """The configured screener, or, given tickers, just those tickers whatever
+    the screener's filters say (the Portfolio page's quotes)."""
+    params = {"v": "152", "c": COLUMNS, "t": ",".join(tickers)} if tickers else _screener_params()
+    rows = _get_csv("/export/screener", params)
     docs = []
     for raw in rows:
         doc = {}

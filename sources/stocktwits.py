@@ -17,6 +17,14 @@ this module is careful with them:
   * the screener's sentiment columns are filled from tickers already held,
     plus a slow background refresh of the top STOCKTWITS_SCREENER_TOP rows.
 
+Chart history: the sentiment line is a rolling window over the price bars,
+so the chart asks refresh() to page back toward its first bar (back_to), up to
+STOCKTWITS_CHART_PAGES calls a refresh and STOCKTWITS_CHART_BACKFILL_MAX pages
+per ticker. Each chart reload pages a little further, so the line reaches back
+over successive loads as far as the hourly budget allows. A quiet ticker reaches
+months back; a busy one (30 messages a page) only hours. Messages are kept
+STOCKTWITS_KEEP_DAYS days; bodies older than two days are dropped to save memory.
+
 Watchers: the API gives only today's watchlist count, not its history, so
 every fetch records a reading in stocktwits_watchers.json. The watchers line
 on the chart grows from the first time the server sees a ticker.
@@ -41,7 +49,8 @@ from sources.web import SourceError, get_json
 
 PAGE = 30                                   # the most the public stream returns per call
 DAY = 86400
-KEEP = 7 * DAY                              # messages older than this are dropped
+KEEP = config.STOCKTWITS_KEEP_DAYS * DAY    # messages older than this are dropped
+BODY_DAYS = 2 * DAY                         # older messages keep their counts but not their text
 MAX_MSGS = 20000                            # per ticker
 MAX_TICKERS = 150                           # least recently used tickers are forgotten past this
 WATCH_FILE = config.ROOT / "stocktwits_watchers.json"
@@ -197,6 +206,10 @@ def _trim(e: dict) -> None:
     """Drop messages older than KEEP (7 days) or beyond MAX_MSGS, and move the coverage start up."""
     cut = time.time() - KEEP
     msgs = e["msgs"]
+    old = time.time() - BODY_DAYS
+    for m in msgs.values():                               # only the Social page reads text, and only the last day
+        if m["_t"] < old and m["body"]:
+            m["body"] = ""
     if len(msgs) > MAX_MSGS or any(m["_t"] < cut for m in msgs.values()):
         keep = sorted((m for m in msgs.values() if m["_t"] >= cut), key=lambda m: m["id"])
         e["from"] = max(e["from"] or 0, cut)
@@ -215,13 +228,16 @@ def _sorted(e: dict) -> list[dict]:
     return e["sorted"]
 
 
-def refresh(ticker: str, pages: int | None = None, back_to: float | None = None, quiet: bool = False) -> dict:
+def refresh(ticker: str, pages: int | None = None, back_to: float | None = None, quiet: bool = False,
+            backfill_max: int | None = None) -> dict:
     """Bring one ticker up to date, within the poll interval and the hourly budget.
 
-    pages     most calls this refresh may make
-    back_to   page back until the held history reaches this time (epoch s; default 24h ago)
-    quiet     swallow errors (the store keeps what it had) instead of raising
+    pages         most calls this refresh may make
+    back_to       page back until the held history reaches this time (epoch s; default 24h ago)
+    quiet         swallow errors (the store keeps what it had) instead of raising
+    backfill_max  most pages ever read back for this ticker (default STOCKTWITS_BACKFILL_MAX)
     """
+    backfill_max = config.STOCKTWITS_BACKFILL_MAX if backfill_max is None else backfill_max
     ticker = ticker.upper()
     e = _entry(ticker)
     lock = _locks.get(ticker) or threading.Lock()
@@ -256,7 +272,7 @@ def refresh(ticker: str, pages: int | None = None, back_to: float | None = None,
                         e["from"] = max(e["from"] or 0, min(after))
             # Page back toward target (24h unless asked otherwise), within this refresh's calls.
             while (n < pages and e["from"] and e["from"] > target and e["oldest"]
-                   and e["backfilled"] < config.STOCKTWITS_BACKFILL_MAX
+                   and e["backfilled"] < backfill_max
                    and usage()["used"] < config.STOCKTWITS_HOURLY * 0.6):   # keep the rest of the hour for catching up
                 held = _sorted(e)
                 if not held or e["from"] > held[0]["_t"] + 1:          # a gap above the oldest message: paging back won't close it
@@ -310,8 +326,12 @@ def _record_watchers(ticker: str, count: int | None) -> None:
         w = _load_watch()
         rows = w.setdefault(ticker, [])
         now = int(time.time())
-        if rows and rows[-1][1] == count and now - rows[-1][0] < 300:
-            rows[-1][0] = now                                            # same reading: just move its time
+        # An unchanged count keeps two rows, when it was first seen and when it was last seen,
+        # so a steady count still spans bars and draws a flat line. (Moving a single row's time
+        # left one reading forever while the count held, and the watchers line never drew.)
+        if (len(rows) >= 2 and rows[-1][1] == count and rows[-2][1] == count
+                and now - rows[-1][0] < 300):
+            rows[-1][0] = now
         else:
             rows.append([now, count])
         del rows[:-3000]
@@ -384,15 +404,23 @@ def chart_social(ticker: str, tf: str, bars: list[dict]) -> list[dict]:
 
         [{"t": bar_t, "bull": n | None, "bear": n | None, "messages": n | None, "watchers": n | None}]
 
-    Bars older than the held history get None (a gap), not zero. Errors are
-    swallowed so a StockTwits problem never blanks the price chart.
+    Pages back toward the first bar so the rolling window can run over the
+    price history. Bars older than the held history get None (a gap), not zero.
+    The last bar runs to now: posts and watcher readings after the close (a
+    weekend, overnight) count for the latest bar instead of falling outside
+    every bar. Errors are swallowed so a StockTwits problem never blanks the
+    price chart.
     """
     if not bars:
         return []
-    e = refresh(ticker, quiet=True)
+    first = bars[0]["t"] / 1000
+    e = refresh(ticker, quiet=True, back_to=first,
+                pages=max(config.STOCKTWITS_BACKFILL_PAGES, config.STOCKTWITS_CHART_PAGES),
+                backfill_max=max(config.STOCKTWITS_BACKFILL_MAX, config.STOCKTWITS_CHART_BACKFILL_MAX))
     step = TF_SECONDS.get(tf, DAY) * 1000
+    now_ms = time.time() * 1000
     starts = [b["t"] for b in bars]
-    ends = starts[1:] + [starts[-1] + step]
+    ends = starts[1:] + [max(starts[-1] + step, now_ms + 1)]
     held = _sorted(e)
     times = [m["_t"] * 1000 for m in held]
     covered = (e["from"] or 0) * 1000 if held or e["from"] is not None else None
@@ -412,6 +440,15 @@ def chart_social(ticker: str, tf: str, bars: list[dict]) -> list[dict]:
             row["watchers"] = wrows[j][1]
         out.append(row)
     return out
+
+
+def chart_from(ticker: str) -> str | None:
+    """When the held message history for ticker starts: an ISO time, "all" when
+    StockTwits had nothing older, None before the first load."""
+    e = _store.get(ticker.upper())
+    if not e or e["from"] is None:
+        return None
+    return datetime.fromtimestamp(e["from"], timezone.utc).isoformat() if e["from"] else "all"
 
 
 def _scores(e: dict) -> dict:

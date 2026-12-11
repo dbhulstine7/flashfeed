@@ -5,6 +5,8 @@
 settings.json
 x_usage.json
 stocktwits_watchers.json
+portfolio.json
+alerts.json
 *.tmp
 
 # Python

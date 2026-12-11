@@ -2,16 +2,17 @@
 
 [![tests](https://github.com/dbhulstine7/flashfeed/actions/workflows/tests.yml/badge.svg)](https://github.com/dbhulstine7/flashfeed/actions/workflows/tests.yml)
 
-FlashFeed is a stock screener, news and social-sentiment dashboard that runs on
-your own computer. One small Python server pulls data from Finviz Elite, SEC
-and FDA press releases, StockTwits, X and Reddit when the page asks for it,
-filters it by the sources and keywords you choose, and serves the dashboard in
-your browser.
+FlashFeed is a stock screener, news, social-sentiment and portfolio-alert
+dashboard that runs on your own computer. One small Python server pulls data
+from Finviz Elite, SEC and FDA press releases, StockTwits, X and Reddit when the
+page asks for it, filters it by the sources and keywords you choose, watches
+your portfolio for big moves, and serves the dashboard in your browser.
 
 * **No installs.** Python standard library only: no `pip install`, no database, no build step.
 * **Runs anywhere.** Windows, macOS and Linux, Python 3.9 or newer.
 * **Works with no API keys.** Without a Finviz token the server starts in
-  **demo mode**: the screener and charts use built-in sample data, while the
+  **demo mode**: the screener and charts use built-in sample data, the
+  portfolio and its alerts run in your browser on those sample prices, and the
   News, Social and Settings pages still pull live from the free sources.
 
 ![FlashFeed screener in demo mode](docs/screenshot.png)
@@ -23,6 +24,7 @@ your browser.
 - [Command-line options](#command-line-options)
 - [Running the tests](#running-the-tests)
 - [What each page does](#what-each-page-does)
+- [Portfolio alerts](#portfolio-alerts)
 - [How it works](#how-it-works)
 - [Project structure](#project-structure)
 - [Configuration reference](#configuration-reference)
@@ -78,6 +80,8 @@ server. Every key is optional:
 | SEC press releases | `SEC_USER_AGENT="Your Name your@email.com"` | Free. The SEC refuses requests that don't name you. |
 | FDA press releases | none | Free. |
 | StockTwits | none | Free public stream, about 200 calls an hour. The server stays under `STOCKTWITS_HOURLY` (180). |
+| Phone alerts (ntfy) | optional `NTFY_TOPIC` (and `NTFY_SERVER` for your own ntfy server) | Free on ntfy.sh within its daily message limit. |
+| Discord / Slack alerts | optional `ALERT_WEBHOOK` (an incoming-webhook URL) | Free. |
 | X (Twitter) | `X_BEARER_TOKEN` from console.x.com | Pay-per-use, about $0.005 per post read. The server stops after `X_DAILY_READS` posts a UTC day (500, about $2.50). |
 | Reddit | optional `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` (free "script" app at reddit.com/prefs/apps) | Free. Without keys it uses Reddit's public search, which allows fewer requests. |
 
@@ -110,13 +114,16 @@ on every push (Python 3.9 and 3.13 on Windows and macOS, 3.10 and 3.13 on Linux)
 
 ## What each page does
 
+Everything is on one page; the tabs under the filters switch between these views.
+
 | Page | What it shows |
 |---|---|
-| **Screener** | One result set in five views, like Finviz's screener: **Overview, Valuation, Technical, Sentiment** (tables) and **Charts** (a grid of small charts). Presets, Signal, Order, search and Filters apply to every view, so sorting or filtering anywhere is mirrored everywhere. A pasted Finviz screener link becomes a preset. Click a row for the ticker drawer, a chart for the full chart. |
-| **Charts** | The full chart, laid out like Finviz's quote page: candles and volume, timeframes from 1 minute to monthly, simple moving averages (5 to 250), StockTwits sentiment and watcher lines, and a snapshot table. `[` and `]` step through the screener's current order. |
+| **Screener** | One result set in five views, like Finviz's screener: **Overview, Valuation, Technical, Sentiment** (tables) and **Charts** (a grid of small charts). Presets, Signal, Order, search and Filters apply to every view, so sorting or filtering anywhere is mirrored everywhere. A pasted Finviz screener link becomes a preset. Click a row to open its chart, stats and headlines right under it; click a chart card for the full Quote view. |
+| **Quote** | The full chart for one ticker, laid out like Finviz's quote page: candles and volume, timeframes from 1 minute to monthly, simple moving averages (5 to 250), StockTwits sentiment and watcher lines, and a snapshot table. `[` and `]` step through the screener's current order. |
 | **News** | Every headline from a listed source or with a keyword, newest first, grouped by day, no older than the age limit (3 days by default). Keywords are highlighted. |
-| **Social > Keyword posts** | X and Reddit posts that contain a keyword, with each platform's status and the X budget. |
-| **Social > Stocktwits density** | Messages per bar for any ticker, split bullish / bearish / untagged, with pace, authors and the latest messages. |
+| **Social** | X and Reddit posts that contain a keyword, with each platform's status and the X budget. |
+| **Stocktwits** | Messages per bar for any ticker, split bullish / bearish / untagged, with pace, authors and the latest messages. |
+| **Portfolio** | The stocks you watch. Add them here (ticker, optional shares and cost per share) or click the **star** next to any ticker in the screener, an opened row or the Quote view. Shows price, change, day P/L, value, total gain, relative volume, 52-week range and alert levels, with totals. **Edit** sets shares, cost, your own alert prices, a note and mute. Below: the alert list, the alert rules and where alerts go. Your portfolio also shows on every page as the strip under the top bar, as a star on its screener rows, as **Signal > In my portfolio**, and the bell counts new alerts. Saved to `portfolio.json` on the server. |
 | **Settings** | Edit news sources, keywords, the matching rule, age limit and subreddits. Saved to `settings.json` on the server, so every browser sees the same lists. Also shows which connections are on. |
 
 ### How keyword and source matching works
@@ -131,6 +138,42 @@ on every push (Python 3.9 and 3.13 on Windows and macOS, 3.10 and 3.13 on Linux)
   `buyback`, `buy-back` and `buy back`.
 * **Show headlines that have**: a listed source *or* a keyword (default), a
   source *and* a keyword, a source only, or a keyword only.
+
+## Portfolio alerts
+
+![The Portfolio tab in demo mode](docs/portfolio.png)
+
+The server checks your portfolio every `PORTFOLIO_POLL` seconds (60) while the
+market is open, with one Finviz call for all your tickers, whether or not a
+page is open. The rules, set on the Portfolio page:
+
+| Rule | Fires when | How often |
+|---|---|---|
+| Day move (5%) | a stock is up or down that much on the day | once at 5%, again at 10%, 15% … |
+| Fast move (2% in 15 min) | it moves that much from the window's low (up) or high (down) | once per window per direction; skipped when the day-move alert just said the same |
+| Volume (3×) | relative volume reaches it | once a session |
+| 52-week high / low | Finviz puts it at the high or low | once a session |
+| At or above / at or below | the stock's own price levels (Edit) | once, then again only after the price has gone back to the other side |
+
+0 turns a rule off; **Mute** silences one stock. "Once a session" is keyed on
+the previous close, so a restart, a weekend or a holiday can't repeat an alert;
+what was sent is kept in `alerts.json`.
+
+Each alert goes to every open FlashFeed page (a pop-up, the bell count in the
+top bar, the list on the Portfolio page, and, if you turn them on there,
+browser notifications and a sound) and, if set in `.env`:
+
+* **Phone:** install the free [ntfy](https://ntfy.sh) app, subscribe to a long,
+  hard-to-guess topic name, and set `NTFY_TOPIC` to it. Anyone who knows the
+  topic can read it. Tapping an alert opens the stock on Finviz.
+* **Discord or Slack:** set `ALERT_WEBHOOK` to an incoming-webhook URL.
+
+**Send a test alert** on the Portfolio page checks every channel. Browser
+notifications need the page opened as `http://127.0.0.1:8000` (or https);
+browsers refuse them on a plain-http LAN address.
+
+In demo mode (no Finviz token) the server doesn't watch prices: the portfolio
+and its alerts live in that browser and run on the sample prices.
 
 ## How it works
 
@@ -155,10 +198,14 @@ on every push (Python 3.9 and 3.13 on Windows and macOS, 3.10 and 3.13 on Linux)
 | `GET /api/feed` | News page: Finviz news + SEC/FDA RSS, filtered by Settings |
 | `GET /api/posts` | X recent search + Reddit search, filtered by Settings |
 | `GET /api/settings`, `POST /api/settings` | read or save the Settings lists (JSON, same origin only) |
+| `GET /api/portfolio[?since=ID]`, `POST /api/portfolio` | your stocks with Finviz quotes, the rules and alerts after `since`; POST `{holdings, rules}` to save |
+| `GET /api/alerts?since=ID` | alerts after `since`, no Finviz call |
+| `POST /api/alerts/test`, `POST /api/alerts/clear` | send a test alert to every channel; empty the alert list |
 | `GET /api/health` | which sources are configured |
 
-In demo mode the three Finviz routes answer `503` with an explanation, and the
-page uses its built-in sample data for them.
+In demo mode the Finviz routes (`/api/screener`, `/api/chart`, `/api/news`,
+`/api/portfolio`) answer `503` with an explanation, and the page uses its
+built-in sample data for them.
 
 ## Project structure
 
@@ -167,6 +214,8 @@ flashfeed/
 ├── server.py              HTTP server, routes, cache, command-line options
 ├── config.py              settings read from .env / environment variables
 ├── settings.py            the Settings-page lists, saved to settings.json
+├── portfolio.py           your stocks and alert rules, saved to portfolio.json
+├── alerts.py              alert rules, background price check, ntfy and webhook delivery
 ├── sources/
 │   ├── finviz.py          Finviz Elite CSV exports -> page JSON
 │   ├── agencies.py        SEC and FDA press-release RSS
@@ -184,7 +233,8 @@ flashfeed/
 ```
 
 Files the server creates while running (all git-ignored): `.env`,
-`settings.json`, `x_usage.json`, `stocktwits_watchers.json`.
+`settings.json`, `portfolio.json`, `alerts.json`, `x_usage.json`,
+`stocktwits_watchers.json`.
 
 ## Configuration reference
 
@@ -202,6 +252,9 @@ most likely to change:
 | `STOCKTWITS_ENABLED` | `1` | `0` turns StockTwits off |
 | `X_POLL`, `X_DAILY_READS` | 900 s, 500 | how often X is searched and the daily post budget |
 | `REDDIT_ENABLED` | `1` | `0` turns Reddit off |
+| `PORTFOLIO_POLL` | 60 s | how often the server checks your portfolio's prices |
+| `ALERTS_ANYTIME` | `0` | `1` also checks outside 9:30–16:00 ET (for testing) |
+| `NTFY_TOPIC`, `ALERT_WEBHOOK` | empty | where alerts are sent besides the page |
 
 Real environment variables override `.env`, and command-line options override both.
 
@@ -217,14 +270,17 @@ Real environment variables override `.env`, and command-line options override bo
 | StockTwits shows 403 or 429 | Its public API is busy or refusing scripts; the price chart still works. Try later, or set `STOCKTWITS_USER_AGENT`. |
 | Reddit is refused | Add a free script app's `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. |
 | SEC feed is off | Set `SEC_USER_AGENT="Your Name your@email.com"`. |
+| No alerts arrive | Alerts are checked only while the market is open (set `ALERTS_ANYTIME=1` to test), and need a Finviz token. Use **Send a test alert** on the Portfolio page to check ntfy and the webhook. |
 
 ## Security notes
 
 * API keys live only in `.env`, which is never committed. The server strips any
   `auth=` pasted into `FINVIZ_SCREENER` or `FINVIZ_NEWS` and never sends a key
   to the browser. If a token has ever appeared in a screenshot, regenerate it.
+* Treat `NTFY_TOPIC` and `ALERT_WEBHOOK` like passwords: anyone who knows them
+  can read or post your alerts.
 * The server listens on `127.0.0.1`, so only your computer can reach it. Anyone
-  who can reach it can change the Settings lists, so before using `--host 0.0.0.0`
+  who can reach it can change the Settings lists and your portfolio, so before using `--host 0.0.0.0`
   or putting it online, put it behind a login (for example a reverse proxy with
   basic auth).
 * Showing third-party headlines and posts publicly may need the providers'

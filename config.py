@@ -99,6 +99,24 @@ REDDIT_PUBLIC_BASE = os.environ.get("REDDIT_PUBLIC_BASE", "https://www.reddit.co
 # Keyword lists and other filters you edit on the Settings page are saved here.
 SETTINGS_FILE = ROOT / os.environ.get("FLASHFEED_SETTINGS", "settings.json")
 
+# --- Portfolio and alerts -----------------------------------------------------
+# Your watched stocks and alert rules (edited on the Portfolio page), and the
+# alerts already sent, so a restart doesn't send them again.
+PORTFOLIO_FILE = ROOT / os.environ.get("FLASHFEED_PORTFOLIO", "portfolio.json")
+ALERTS_FILE = ROOT / os.environ.get("FLASHFEED_ALERTS", "alerts.json")
+# Seconds between the server's price checks of your portfolio: one Finviz call
+# for all your tickers. Only while the market is open (9:30 to 16:00 ET,
+# weekdays) unless ALERTS_ANYTIME=1.
+PORTFOLIO_POLL = int(os.environ.get("PORTFOLIO_POLL", "60"))
+ALERTS_ANYTIME = _flag("ALERTS_ANYTIME", False)
+# Phone push through ntfy (free app for iOS and Android, no account): pick a
+# long, hard-to-guess topic name, subscribe to it in the app, put it here.
+# Anyone who knows the topic can read it, so treat it like a password.
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip().strip("/")
+NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+# A Discord or Slack incoming-webhook URL; alerts are posted there too.
+ALERT_WEBHOOK = os.environ.get("ALERT_WEBHOOK", "").strip()
+
 # --- StockTwits -------------------------------------------------------------
 # The public symbol stream (the messages on stocktwits.com/symbol/TICKER). No
 # key. StockTwits allows about 200 unauthenticated calls an hour, so the server
@@ -113,5 +131,9 @@ STOCKTWITS_POLL = int(os.environ.get("STOCKTWITS_POLL", "30"))            # seco
 STOCKTWITS_HOURLY = int(os.environ.get("STOCKTWITS_HOURLY", "180"))       # calls per rolling hour, all tickers
 STOCKTWITS_BACKFILL_PAGES = max(1, int(os.environ.get("STOCKTWITS_BACKFILL_PAGES", "8")))   # 30 messages a page
 STOCKTWITS_BACKFILL_MAX = int(os.environ.get("STOCKTWITS_BACKFILL_MAX", "24"))  # most pages read back per ticker, ever
+# The chart's sentiment line pages further back, toward the chart's first bar.
+STOCKTWITS_CHART_PAGES = max(1, int(os.environ.get("STOCKTWITS_CHART_PAGES", "12")))           # per chart refresh
+STOCKTWITS_CHART_BACKFILL_MAX = int(os.environ.get("STOCKTWITS_CHART_BACKFILL_MAX", "150"))   # pages per ticker, ever
+STOCKTWITS_KEEP_DAYS = max(1, int(os.environ.get("STOCKTWITS_KEEP_DAYS", "400")))             # message history kept in memory
 STOCKTWITS_SCREENER_TOP = int(os.environ.get("STOCKTWITS_SCREENER_TOP", "10"))  # screener rows kept fresh in the background
 STOCKTWITS_SCREENER_POLL = int(os.environ.get("STOCKTWITS_SCREENER_POLL", "900"))
